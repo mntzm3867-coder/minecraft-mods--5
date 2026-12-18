@@ -1,0 +1,2933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر مودات ماين كرافت — بحث متقدم، ترجمة النصوص وصور المودات</title>
+<style>
+:root{
+  --bg:#0a0f1e; --card:#121a30; --card2:#0d1428; --ink:#e7ecf7; --muted:#8f9ab1;
+  --line:#243052; --brand:#22c55e; --brand2:#15803d; --mr:#1bd96a; --cf:#f16436;
+  --ai:#a78bfa; --err:#f87171; --warn:#fbbf24; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(34,197,94,.09), transparent),
+    radial-gradient(900px 420px at 8% 0%, rgba(167,139,250,.08), transparent),
+    var(--bg);
+  color:var(--ink); line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1200px;margin:0 auto;padding:clamp(14px,3vw,26px)}
+.hidden{display:none!important}
+a{color:var(--brand)}
+
+.hero{
+  background:linear-gradient(135deg,#14532d,#166534 45%,#3f6212); color:#fff;
+  border-radius:20px; padding:clamp(22px,5vw,38px) clamp(16px,4vw,34px);
+  box-shadow:0 14px 34px rgba(20,83,45,.35); margin-bottom:clamp(14px,2.5vw,22px);
+  border:1px solid #1d4d2b;
+}
+.hero h1{margin:0 0 8px;font-size:clamp(1.4rem,4.5vw,2.1rem);font-weight:800}
+.hero p{margin:0;opacity:.92;font-size:clamp(.92rem,2.5vw,1.02rem)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:3px 12px;border-radius:999px;font-size:.8rem}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 22px rgba(0,0,0,.25);padding:clamp(14px,3vw,22px);margin-bottom:clamp(12px,2.4vw,18px)}
+
+/* ==== الإعدادات ==== */
+details.settings{padding:0;overflow:hidden}
+details.settings summary{
+  cursor:pointer;font-weight:700;font-size:1rem;padding:14px clamp(14px,3vw,22px);
+  display:flex;align-items:center;gap:8px;list-style:none;
+}
+details.settings summary::-webkit-details-marker{display:none}
+details.settings summary::after{content:'▾';margin-inline-start:auto;color:var(--muted)}
+details.settings[open] summary::after{content:'▴'}
+details.settings .set-wrap{padding:4px clamp(14px,3vw,22px) 16px;border-top:1px solid var(--line)}
+.keydots{font-size:.78rem;font-weight:400;color:var(--muted);margin-inline-start:8px}
+.keydots b.ok{color:var(--brand)}
+.keydots b.no{color:var(--warn)}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.set-grid{grid-template-columns:1fr}}
+.set-box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.set-box h3{margin:0 0 6px;font-size:.98rem}
+label.field{display:block;font-weight:600;font-size:.88rem;margin:10px 0 4px}
+.key-row{display:flex;gap:8px;align-items:stretch}
+.key-row input{flex:1;min-width:0}
+input[type=text],input[type=password],select{
+  background:var(--card2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;
+  padding:10px 12px;font:inherit;font-size:.92rem;width:100%;
+}
+input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(34,197,94,.15)}
+.eye-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;padding:0 12px;font-size:1rem;flex:0 0 auto}
+.mini-link{display:inline-block;font-size:.82rem;color:var(--ai);text-decoration:none;margin-top:4px;direction:ltr}
+.mini-link:hover{text-decoration:underline}
+.checkline{display:flex;align-items:flex-start;gap:8px;font-size:.85rem;margin-top:10px;cursor:pointer;color:var(--ink)}
+.checkline input{width:16px;height:16px;accent-color:var(--brand);margin-top:4px;flex:0 0 auto}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+.warn-hint{color:var(--warn)}
+
+/* ==== البحث ==== */
+.search-card{position:sticky;top:8px;z-index:40;background:rgba(16,23,44,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.search-row input[type=text]{flex:1;min-width:210px;width:auto}
+.search-row select{width:auto;min-width:120px}
+.search-row select.vw{min-width:104px}
+.search-row .btn{align-self:stretch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chips span.lbl{color:var(--muted);font-size:.82rem}
+.chip-btn{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 14px;font:inherit;font-size:.84rem;cursor:pointer}
+.chip-btn:hover{border-color:var(--brand);color:var(--brand)}
+.chip-btn.danger:hover{border-color:var(--err);color:var(--err)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 18px;
+  font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;border:1.5px solid transparent;
+  text-decoration:none;transition:filter .15s;white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.12)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+.btn-ghost{background:var(--card2);border-color:var(--line);color:var(--ink)}
+.btn-sm{padding:7px 13px;font-size:.83rem}
+.btn.active{border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 2px rgba(34,197,94,.15)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* ==== شريط النتائج ==== */
+.toolbar .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+#resultCount{font-weight:700;font-size:.95rem}
+.src-seg{color:var(--muted);font-weight:400;font-size:.82rem}
+.progress{margin-top:10px;background:var(--card2);border:1px solid var(--line);border-radius:999px;height:26px;position:relative;overflow:hidden}
+.progress .bar{position:absolute;inset-inline-start:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,var(--ai),#7c3aed);transition:width .4s}
+.progress .txt{position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.src-err{margin-top:10px;background:#3b1420;border:1px solid #7f1d1d;color:#fca5a5;border-radius:10px;padding:8px 12px;font-size:.86rem}
+.src-err.soft{background:#14203b;border-color:#1e3a8a;color:#93c5fd}
+
+/* ==== شبكة المودات ==== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+.mod-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s}
+.mod-card:hover{border-color:#3b4a7d}
+.m-head{display:flex;gap:10px;align-items:center}
+.m-icon{position:relative;width:54px;height:54px;flex:0 0 54px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.m-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-icon-ph{font-size:1.5rem;opacity:.7}
+.m-titles{min-width:0}
+.m-titles h3{margin:0;font-size:.98rem;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.m-sub{color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src-badge{display:inline-block;border-radius:999px;padding:0 9px;font-size:.72rem;font-weight:700;color:#08111f}
+.src-badge.mr{background:var(--mr)}
+.src-badge.cf{background:var(--cf)}
+.badge-ai{display:inline-block;background:rgba(167,139,250,.15);border:1px solid var(--ai);color:var(--ai);border-radius:999px;padding:0 9px;font-size:.72rem;font-weight:700}
+.fav-btn{margin-inline-start:auto;background:none;border:1px solid transparent;color:var(--muted);font-size:1.25rem;cursor:pointer;border-radius:8px;padding:2px 8px;line-height:1;flex:0 0 auto}
+.fav-btn:hover{border-color:var(--line);color:#fbbf24}
+.fav-btn.on{color:#fbbf24;text-shadow:0 0 8px rgba(251,191,36,.4)}
+.also-chip{display:inline-block;color:var(--muted);font-size:.72rem;border:1px dashed var(--line);border-radius:999px;padding:0 8px}
+.m-stats{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;align-items:center}
+.m-loaders{display:flex;gap:6px;flex-wrap:wrap}
+.loader-chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.72rem;color:var(--muted);direction:ltr}
+.m-desc{margin:0;color:var(--muted);font-size:.86rem;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.m-desc.ar{color:var(--ink)}
+.m-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ==== تحميل المزيد ==== */
+.loadmore{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 10px;margin:6px 0 12px}
+.loadmore .btn{min-width:280px;justify-content:center}
+#moreInfo{color:var(--muted);font-size:.82rem;text-align:center}
+#sentinel{height:1px}
+.fab{position:fixed;inset-inline-end:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:none;font-size:1.1rem;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
+.fab.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){.mod-card{animation:cardin .22s ease both}}
+@keyframes cardin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ==== سلة المودات وميزات إضافية ==== */
+.qfilter{max-width:300px}
+.stat-badge{display:inline-flex;align-items:center;border-radius:999px;padding:0 9px;font-size:.72rem;font-weight:700;border:1px solid}
+.stat-badge.fresh{color:#4ade80;border-color:#166534;background:rgba(34,197,94,.08)}
+.stat-badge.stale{color:var(--muted);border-color:var(--line);background:var(--card2)}
+.side-chip{display:inline-flex;align-items:center;border-radius:999px;padding:0 9px;font-size:.72rem;font-weight:700;border:1px solid var(--line);color:var(--muted);background:var(--card2)}
+.gal-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.gal-strip a{flex:0 0 auto}
+.gal-strip img{height:110px;width:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.ver-ok{color:#4ade80;font-size:.75rem;font-weight:700}
+.ver-no{color:var(--warn);font-size:.75rem;font-weight:700}
+.bk-row{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;flex-wrap:wrap}
+.basket-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* ==== شريط الترند ==== */
+.trend{padding:14px clamp(14px,3vw,22px)}
+.trend-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.trend-head h3{margin:0;font-size:1.02rem;color:var(--brand)}
+.trend-hint{color:var(--muted);font-size:.8rem}
+.trend-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.tcard{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;transition:border-color .15s}
+.tcard:hover{border-color:var(--brand)}
+.ticon{position:relative;width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:#1a2440;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:1.2rem}
+.ticon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tinfo{min-width:0}
+.tinfo b{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.tinfo span{color:var(--muted);font-size:.75rem}
+
+/* ==== مود اليوم ==== */
+.dotd-card{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(167,139,250,.14),rgba(34,197,94,.10));border:1px solid var(--line);border-radius:14px;padding:14px;flex-wrap:wrap}
+.dotd-icon{position:relative;width:64px;height:64px;flex:0 0 64px;border-radius:14px;background:#1a2440;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:1.6rem}
+.dotd-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dotd-main{flex:1;min-width:230px}
+.dotd-main b{font-size:1.06rem;display:block}
+.dotd-main .m-sub{display:block}
+.dotd-main p{margin:4px 0 0;color:var(--muted);font-size:.86rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dotd-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ==== شريط وجدول المقارنة ==== */
+.chip-btn.active-flt{border-color:var(--brand);color:var(--brand);background:rgba(34,197,94,.08)}
+.cmp-bar{position:fixed;bottom:70px;inset-inline:0;margin-inline:auto;width:max-content;max-width:92vw;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--brand);border-radius:14px;padding:8px 14px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:55}
+.cmp-bar span{font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+.cmp-wrap{overflow-x:auto}
+.cmp-table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:540px}
+.cmp-table th,.cmp-table td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+.cmp-table th{background:var(--card2)}
+.cmp-table td.lbl{background:var(--card2);font-weight:700;color:var(--muted);white-space:nowrap}
+.cmp-th{min-width:150px;text-align:center}
+.cmp-ic{position:relative;width:44px;height:44px;border-radius:10px;background:#1a2440;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:1.1rem;margin:0 auto 6px}
+.cmp-ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ==== الوضع الفاتح ==== */
+html.light{
+  --bg:#eef1f8; --card:#ffffff; --card2:#f1f4fa; --ink:#1c2540; --muted:#61708f; --line:#d9e0ee;
+  --brand:#15803d; --brand2:#166534; --ai:#7c3aed;
+}
+html.light body{
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(34,197,94,.10), transparent),
+    radial-gradient(900px 420px at 8% 0%, rgba(124,58,237,.08), transparent),
+    var(--bg);
+}
+html.light .search-card{background:rgba(255,255,255,.95)}
+html.light .ticon,html.light .dep-icon,html.light .dotd-icon,html.light .cmp-ic{background:#e8edf6}
+html.light .sk{background:linear-gradient(100deg,#e7ecf4 40%,#f4f7fc 50%,#e7ecf4 60%);background-size:200% 100%}
+html.light .toast{background:#fff;color:var(--ink);border-color:var(--line)}
+html.light .badge-ai{color:#7c3aed}
+html.light .req-tag{color:#b91c1c;background:rgba(185,28,28,.07);border-color:#fca5a5}
+html.light .opt-tag{color:#92400e;background:rgba(180,83,9,.07);border-color:#fcd34d}
+html.light .ver-ok{color:#15803d}
+html.light .ver-no{color:#b45309}
+html.light .src-err{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+html.light .src-err.soft{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+html.light .m-err{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+html.light .progress .bar{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+html.light .stat-badge.stale{background:#fff}
+
+/* ==== هياكل تحميل ==== */
+.sk{background:linear-gradient(100deg,#16203a 40%,#20304f 50%,#16203a 60%);background-size:200% 100%;animation:skm 1.2s infinite;border-radius:12px}
+@keyframes skm{to{background-position:-200% 0}}
+.sk-card{height:225px}
+.empty{text-align:center;color:var(--muted);padding:clamp(20px,5vw,40px)}
+.empty h3{color:var(--ink);margin:6px 0}
+.empty .mini-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px;text-align:start}
+.mini-feats div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.86rem}
+
+/* ==== النافذة ==== */
+.modal{position:fixed;inset:0;background:rgba(4,8,18,.72);display:none;align-items:center;justify-content:center;padding:14px;z-index:60}
+.modal.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(780px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.modal-head h3{margin:0;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal-body{flex:1;overflow-y:auto;padding:14px}
+.modal-loading{text-align:center;color:var(--muted);padding:40px 0}
+.mm-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.mm-head h4{margin:0;font-size:1.05rem}
+.mm-head .mm-page{margin-inline-start:auto}
+.mm-sec{margin:16px 0 8px;font-size:.92rem;color:var(--brand);border-bottom:1px dashed var(--line);padding-bottom:6px}
+.mm-none{color:var(--muted);font-size:.88rem;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0}
+.dep-row{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;flex-wrap:wrap}
+.dep-icon{position:relative;width:40px;height:40px;flex:0 0 40px;border-radius:9px;background:#1a2440;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:1.1rem}
+.dep-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dep-info{flex:1;min-width:120px}
+.dep-info b{display:block;font-size:.92rem}
+.req-tag{display:inline-block;background:rgba(248,113,113,.14);border:1px solid var(--err);color:var(--err);border-radius:999px;padding:0 8px;font-size:.7rem;font-weight:700}
+.opt-tag{display:inline-block;background:rgba(251,191,36,.12);border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:0 8px;font-size:.7rem;font-weight:700}
+.dep-actions{display:flex;gap:6px;flex-wrap:wrap}
+.file-row{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;flex-wrap:wrap}
+.f-main{flex:1;min-width:150px}
+.f-main b{display:block;font-size:.9rem;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-meta{color:var(--muted);font-size:.78rem}
+.f-note{font-size:.75rem;color:var(--warn)}
+.m-err{background:#3b1420;border:1px solid #7f1d1d;color:#fca5a5;border-radius:10px;padding:12px 14px;font-size:.9rem}
+
+/* ==== العرض الفاخر (Fancy) ==== */
+.fancy-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.fancy-ic{position:relative;width:72px;height:72px;flex:0 0 72px;border-radius:16px;background:#1a2440;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:2rem}
+.fancy-ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fancy-tt{flex:1;min-width:200px}
+.fancy-tt h4{margin:0;font-size:1.15rem;line-height:1.4}
+.fancy-sub{color:var(--muted);font-size:.84rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.fancy-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:.8rem}
+.fancy-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.f-sec{margin:16px 0 8px;font-size:.95rem;color:var(--brand);border-bottom:1px dashed var(--line);padding-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-tools{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lang-btn{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 12px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn.on{color:var(--brand);border-color:var(--brand);background:rgba(34,197,94,.08)}
+.fgal-main img{width:100%;max-height:340px;object-fit:contain;background:#060b18;border:1px solid var(--line);border-radius:12px;cursor:zoom-in;display:block}
+html.light .fgal-main img{background:#eef1f8}
+.fgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.g-item{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card2);cursor:pointer;padding:0;line-height:0}
+.g-item img{width:100%;height:150px;object-fit:cover;display:block;transition:transform .18s}
+.g-item:hover img{transform:scale(1.05)}
+.g-cap{position:absolute;inset-inline:0;bottom:0;background:linear-gradient(transparent,rgba(4,8,18,.85));color:#e7ecf7;font-size:.72rem;padding:14px 8px 6px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:start}
+.g-none{color:var(--muted);font-size:.86rem;background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:0}
+.fmd{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.9rem;line-height:1.9;overflow-wrap:break-word;word-break:break-word;max-height:440px;overflow-y:auto}
+.fmd.ar{direction:rtl}
+.fmd.en{direction:ltr;text-align:start}
+.fmd h1,.fmd h2,.fmd h3,.fmd h4{color:var(--ink);font-size:1rem;margin:12px 0 4px;line-height:1.5}
+.fmd h1{font-size:1.08rem}
+.fmd p{margin:4px 0}
+.fmd code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.82rem;direction:ltr;display:inline-block}
+.fmd pre{background:#0a0f1e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;direction:ltr}
+.fmd pre code{background:none;border:none;padding:0}
+.fmd a{color:var(--ai)}
+.fmd ul{margin:4px 0;padding-inline-start:18px}
+.tr-note{display:inline-flex;align-items:center;gap:6px;color:var(--ai);font-size:.76rem;font-weight:700}
+.f-trloading{display:flex;align-items:center;gap:8px;color:var(--ai);font-size:.82rem;margin-top:8px;flex-wrap:wrap}
+.f-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.i-box{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.78rem;color:var(--muted)}
+.i-box b{display:block;color:var(--ink);font-size:.86rem;margin-top:2px;direction:ltr;text-align:end;overflow-wrap:break-word}
+html.light .fmd code,html.light .fmd pre{background:#eef1f8}
+.fancy-link{cursor:pointer}
+.fancy-link:hover{color:var(--brand)}
+.m-icon.clickable{cursor:pointer}
+.m-icon.clickable:hover{border-color:var(--brand)}
+
+/* ==== عدّاس الصور (Lightbox) ==== */
+.lightbox{position:fixed;inset:0;background:rgba(2,5,12,.93);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,94vw);max-height:84vh;border-radius:12px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(18,26,48,.85);border:1px solid var(--line);color:#e7ecf7;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;line-height:1}
+.lb-btn:hover{border-color:var(--brand)}
+.lb-prev{inset-inline-start:14px}
+.lb-next{inset-inline-end:14px}
+.lb-close{position:absolute;top:14px;inset-inline-end:14px;background:rgba(18,26,48,.85);border:1px solid var(--line);color:#e7ecf7;width:40px;height:40px;border-radius:50%;font-size:1rem;cursor:pointer}
+.lb-count{position:absolute;top:20px;inset-inline-start:18px;color:#cdd6ea;font-size:.85rem;background:rgba(18,26,48,.7);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+.lb-cap{position:fixed;bottom:14px;inset-inline:0;text-align:center;color:#cdd6ea;font-size:.82rem;padding:0 20px}
+html.light .lb-btn,html.light .lb-close{background:rgba(255,255,255,.92);color:var(--ink)}
+
+/* ==== توست ==== */
+.toast{position:fixed;bottom:16px;inset-inline:0;margin-inline:auto;width:max-content;max-width:92vw;background:#1e293b;color:#f1f5f9;border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-size:.9rem;z-index:80;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .25s}
+.toast.show{opacity:1;transform:none}
+.toast.ok{border-color:var(--brand)}
+.toast.warn{border-color:var(--warn)}
+.toast.err{border-color:var(--err)}
+
+footer.note{font-size:.82rem;color:var(--muted);text-align:center;margin:16px 0 28px;padding:0 8px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:rot 1s linear infinite;vertical-align:-3px;margin-inline-start:6px}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (max-width:640px){
+  .set-grid{grid-template-columns:1fr}
+  .search-card{position:static}
+  .loadmore .btn{width:100%;min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <h1>⛏️ متجر مودات ماين كرافت — Java Edition</h1>
+    <p>ابحث في <b>Modrinth</b> و <b>CurseForge</b> معًا بدفعات كبيرة، فلاتر التصنيفات والتحميلات، ترند وخلاط عشوائي، مود اليوم، مقارنة المودات، بقات جاهزة، متطلبات وملفات تحميل لكل مود، وترجمة الأوصاف عبر <b>Gemini</b> — مع <b>العرض الفاخر</b> الذي يظهر لكل مود صوره ولقطاته بالجودة الكاملة وشرحه الكامل مترجمًا إلى العربية.</p>
+    <div class="badges">
+      <span class="badge">🟢 Modrinth — بدون مفتاح</span>
+      <span class="badge">🟠 CurseForge — بمفتاح API</span>
+      <span class="badge">♾️ نتائج أكثر: حتى 100 لكل دفعة + تحميل مستمر</span>
+      <span class="badge">🔎 بحث تلقائي أثناء الكتابة</span>
+      <span class="badge">✨ ترجمة النصوص — Gemini أو فورية بدون مفتاح</span>
+      <span class="badge">🖼️ عرض فاخر: صور المود ولقطاته + شرح كامل مترجم</span>
+      <span class="badge">⭐ مفضلة محفوظة في متصفحك</span>
+      <span class="badge">📥 سلة مودات + قائمة تثبيت</span>
+      <span class="badge">✅ مؤشرات التحديث والتوافق</span>
+      <span class="badge">🎲 اكتشاف عشوائي</span>
+      <span class="badge">🔥 ترند + 🔀 خلاط</span>
+      <span class="badge">🗂️ تصنيفات: بوسات، سحر، آلات…</span>
+      <span class="badge">💎 فلتر التحميلات</span>
+      <span class="badge">⚖️ مقارنة حتى 3 مودات</span>
+      <span class="badge">⭐ مود اليوم</span>
+      <span class="badge">🎒 بقات جاهزة للسلة</span>
+      <span class="badge">☀️ فاتح / 🌙 ليلي</span>
+    </div>
+  </header>
+
+  <!-- ====== الإعدادات والمفاتيح ====== -->
+  <details class="card settings" id="settingsCard">
+    <summary>⚙️ الإعدادات ومفاتيح API <span class="keydots" id="keyDots"></span></summary>
+    <div class="set-wrap">
+      <div class="set-grid">
+        <div class="set-box">
+          <h3>🟠 CurseForge API</h3>
+          <label class="field" for="cfKey">مفتاح API خاص بموقع CurseForge</label>
+          <div class="key-row">
+            <input type="password" id="cfKey" dir="ltr" placeholder="$2a$10$..." autocomplete="off" spellcheck="false">
+            <button class="eye-btn" id="cfEye" type="button" title="إظهار / إخفاء">👁</button>
+          </div>
+          <a class="mini-link" href="https://console.curseforge.com/#/api-keys" target="_blank" rel="noopener">console.curseforge.com/#/api-keys ↗</a>
+          <label class="checkline"><input type="checkbox" id="cfProxy"> استخدام وسيط CORS لطلبات CurseForge</label>
+          <p class="hint">خوادم CurseForge تحجب الطلبات القادمة من المتصفح مباشرة (CORS)، لذا الوسيط مطلوب غالبًا.</p>
+          <p class="hint warn-hint">⚠️ عبر الوسيط يمر مفتاحك عبر خدمة خارجية — أوقفه إن أزعجك ذلك (سيفشل البحث من CurseForge).</p>
+        </div>
+        <div class="set-box">
+          <h3>✨ Gemini — الترجمة بالذكاء الاصطناعي</h3>
+          <label class="field" for="gemKey">مفتاح API خاص بـ Gemini</label>
+          <div class="key-row">
+            <input type="password" id="gemKey" dir="ltr" placeholder="AIza…" autocomplete="off" spellcheck="false">
+            <button class="eye-btn" id="gemEye" type="button" title="إظهار / إخفاء">👁</button>
+          </div>
+          <a class="mini-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey ↗ (مجاني)</a>
+          <p class="hint">بدون مفتاح تعمل الترجمة تلقائيًا عبر <b>الترجمة الفورية المجانية</b> (أقل دقة في المصطلحات) — ومع المفتاح تُستخدم Gemini بجودة أعلى وترجمة دفعات كاملة.</p>
+          <label class="field" for="gemModel">موديل الترجمة</label>
+          <select id="gemModel">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (موصى به)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (أسرع وأرخص)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (أدق — أبطأ)</option>
+          </select>
+        </div>
+      </div>
+      <div class="set-box" style="margin-top:14px">
+        <h3>💾 نسخ احتياطي لبياناتك</h3>
+        <p class="hint">صدّر مفضلتك وسلتك وسجل بحثك إلى ملف JSON واستوردها على أي جهاز — المفاتيح لا تُدرج في التصدير لأمانك.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button id="exportBtn" class="btn btn-ghost btn-sm" type="button">⬇ تصدير JSON</button>
+          <button id="importBtn" class="btn btn-ghost btn-sm" type="button">⬆ استيراد JSON</button>
+          <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+        </div>
+      </div>
+      <p class="hint">🔒 مفاتيحك تُحفظ في متصفحك فقط (localStorage) وتُرسل مباشرة إلى CurseForge / Google — لا يوجد أي سيرفر وسيط لنا. Modrinth يعمل بلا أي مفتاح.</p>
+    </div>
+  </details>
+
+  <!-- ====== البحث ====== -->
+  <section class="card search-card">
+    <div class="search-row">
+      <input type="text" id="q" dir="auto" placeholder="ابحث عن مود… مثال: sodium، create، jei — يبحث تلقائيًا وأنت تكتب" autocomplete="off">
+      <select id="source" title="المصدر">
+        <option value="all">المصدران معًا</option>
+        <option value="modrinth">Modrinth فقط</option>
+        <option value="curseforge">CurseForge فقط</option>
+      </select>
+      <select id="loader" title="المحمّل">
+        <option value="all">كل المحمّلات</option>
+        <option value="fabric">Fabric</option>
+        <option value="forge">Forge</option>
+        <option value="neoforge">NeoForge</option>
+        <option value="quilt">Quilt</option>
+      </select>
+      <select id="cat" title="التصنيف (بوسات، سحر، آلات…)">
+        <option value="all">كل التصنيفات</option>
+      </select>
+      <select id="gver" class="vw" title="إصدار ماين كرافت">
+        <option value="all">كل الإصدارات</option>
+      </select>
+      <select id="sort" title="الترتيب">
+        <option value="relevance">الأكثر ملاءمة</option>
+        <option value="downloads">الأكثر تحميلًا</option>
+        <option value="follows">الأكثر متابعة</option>
+        <option value="newness">الأحدث صدورًا</option>
+        <option value="updated">آخر تحديث</option>
+      </select>
+      <select id="dlf" class="vw" title="فلتر عدد التحميلات">
+        <option value="all">كل التحميلات</option>
+        <option value="massive">🔥 كثير جدًا (مليون+)</option>
+        <option value="popular">⭐ كثير (100 ألف+)</option>
+        <option value="medium">📈 متوسط (10–100 ألف)</option>
+        <option value="hidden">💎 قليلة (&lt;10 آلاف)</option>
+      </select>
+      <select id="per" class="vw" title="عدد النتائج في كل دفعة">
+        <option value="20">20 نت</option>
+        <option value="40" selected>40 نت</option>
+        <option value="60">60 نت</option>
+        <option value="100">100 نت</option>
+      </select>
+      <button class="btn btn-primary" id="searchBtn" type="button">🔍 ابحث</button>
+    </div>
+    <div class="chips hidden" id="activeFilters"></div>
+    <div id="chipsArea">
+      <div class="chips">
+        <span class="lbl">استكشاف:</span>
+        <button class="chip-btn" data-trend="1" type="button">🔥 ترند الآن</button>
+        <button class="chip-btn" data-shuffle="1" type="button">🔀 خلاط عشوائي</button>
+        <button class="chip-btn" data-gems="1" type="button">💎 جواهر مخفية</button>
+        <button class="chip-btn" data-q="boss" type="button">🐲 بوسات</button>
+        <button class="chip-btn" data-sort="updated" type="button">🆕 محدَّث حديثًا</button>
+        <button class="chip-btn" data-sort="downloads" type="button">👑 الأكثر تحميلًا</button>
+        <button class="chip-btn" data-random="1" type="button">🎲 فاجئني</button>
+      </div>
+      <div class="chips">
+        <span class="lbl">بحث سريع:</span>
+        <button class="chip-btn" data-q="sodium" type="button">sodium</button>
+        <button class="chip-btn" data-q="create" type="button">create</button>
+        <button class="chip-btn" data-q="jei" type="button">jei</button>
+        <button class="chip-btn" data-q="journeymap" type="button">journeymap</button>
+        <button class="chip-btn" data-q="minimap" type="button">minimap</button>
+        <button class="chip-btn" data-q="shaders" type="button">shaders</button>
+        <button class="chip-btn" data-q="furniture" type="button">furniture</button>
+        <button class="chip-btn" data-q="backpack" type="button">backpack</button>
+        <button class="chip-btn" data-q="iron chests" type="button">iron chests</button>
+        <button class="chip-btn" data-q="biomes" type="button">biomes</button>
+      </div>
+      <div class="chips">
+        <span class="lbl">🎒 بقات جاهزة:</span>
+        <button class="chip-btn" data-pack="perf" type="button">⚡ أداء</button>
+        <button class="chip-btn" data-pack="adventure" type="button">⚔️ مغامرة</button>
+        <button class="chip-btn" data-pack="build" type="button">🏗️ بناء</button>
+      </div>
+      <div class="chips hidden" id="recentChips"></div>
+    </div>
+  </section>
+
+  <!-- ====== مود اليوم ====== -->
+  <section class="card trend hidden" id="dotdWrap">
+    <div class="trend-head">
+      <h3>⭐ مود اليوم</h3>
+      <span class="trend-hint">يتغير كل يوم تلقائيًا</span>
+    </div>
+    <div id="dotdBox"></div>
+  </section>
+
+  <!-- ====== شريط المودات الرائجة ====== -->
+  <section class="card trend hidden" id="trendWrap">
+    <div class="trend-head">
+      <h3>🔥 مودات رائجة الآن</h3>
+      <span class="trend-hint">اضغط أي مود لعرض متطلباته</span>
+    </div>
+    <div class="trend-strip" id="trendStrip"></div>
+  </section>
+
+  <!-- ====== شريط النتائج ====== -->
+  <section class="card toolbar hidden" id="toolbar">
+    <div class="row spread">
+      <span id="resultCount">…</span>
+      <span class="row">
+        <button class="btn btn-ghost btn-sm" id="themeBtn" type="button" title="تبديل الوضع الفاتح / الليلي">☀️ فاتح</button>
+        <button class="btn btn-ghost btn-sm" id="favToggle" type="button" title="عرض المودات المحفوظة في المفضلة">⭐ المفضلة</button>
+        <button class="btn btn-ghost btn-sm" id="basketBtn" type="button" title="عرض سلة المودات وقائمة التثبيت">📥 السلة</button>
+        <button class="btn btn-primary btn-sm" id="translateAllBtn" type="button">🌐 ترجمة جميع المودات</button>
+      </span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <input type="text" id="quickFilter" class="qfilter" dir="auto" placeholder="🔎 تصفية سريعة داخل النتائج المعروضة…" autocomplete="off">
+    </div>
+    <div class="progress hidden" id="trProgress"><div class="bar" id="trBar"></div><span class="txt" id="trText"></span></div>
+    <div id="srcErrors"></div>
+  </section>
+
+  <!-- ====== الشبكة ====== -->
+  <section class="grid" id="grid"></section>
+
+  <!-- ====== تحميل المزيد ====== -->
+  <section class="loadmore hidden" id="loadMoreWrap">
+    <button class="btn btn-ghost" id="loadMoreBtn" type="button">⬇ تحميل المزيد من النتائج</button>
+    <span id="moreInfo"></span>
+  </section>
+  <div id="sentinel" aria-hidden="true"></div>
+
+  <!-- ====== الحالة الفارغة ====== -->
+  <section class="card empty" id="empty">
+    <h3>🧱 ابدأ بالبحث عن أي مود</h3>
+    <p>نجلب لك أشهر المودات تلقائيًا — أو ابحث بالكتابة (يبحث أثناء الكتابة). النتائج تصل دفعات كبيرة مع تحميل المزيد تلقائيًا.</p>
+    <div class="mini-feats">
+      <div>♾️ <b>نتائج أكثر:</b> حتى 100 نتيجة لكل دفعة وبحد أقصى 300 معروضة من المصدرين</div>
+      <div>🔎 <b>فلاتر ذكية:</b> المصدر، المحمّل، إصدار اللعبة، الترتيب</div>
+      <div>📦 <b>المتطلبات والتحميل:</b> زر على كل مود يعرض المودات المطلوبة وملفات التحميل</div>
+      <div>✨ <b>ترجمة نصوص:</b> ترجم مودًا واحدًا أو الكل — عبر Gemini أو الترجمة الفورية المجانية بدون أي مفتاح</div>
+      <div>🖼️ <b>عرض فاخر (Fancy):</b> افتح أي مود لرؤية صوره ولقطاته بجودة كاملة + شرحه الكامل مترجمًا للعربية تلقائيًا</div>
+      <div>⭐ <b>مفضلة محلية:</b> احفظ موداتك المفضلة وارجع إليها بسرعة</div>
+      <div>📥 <b>سلة المودات:</b> اجمع موداتك ثم انسخ قائمة تثبيت جاهزة أو نزّلها ملفًا</div>
+      <div>✅ <b>مؤشرات ذكية:</b> محدَّث حديثًا، عميل/سيرفر، توافق الملفات مع إصدارك</div>
+      <div>🗂️ <b>تصنيفات ذكية:</b> سحر، آلات وتكنولوجيا، مغامرة، كائنات وأكثر + زر بوسات</div>
+      <div>💎 <b>جواهر مخفية:</b> مودات نشطة قليلة التحميل اكتشفها قبل الجميع</div>
+      <div>🔥 <b>ترند وخلاط:</b> الأكثر متابعة على أحدث إصدار، أو دفعة عشوائية جديدة بضغطة</div>
+      <div>⚖️ <b>مقارنة المودات:</b> اختر حتى 3 مودات وقارنها في جدول واحد</div>
+      <div>⭐ <b>مود اليوم:</b> مود مميز مختلف كل يوم — اكتشاف يومي تلقائي</div>
+      <div>🎒 <b>بقات جاهزة:</b> أداء، مغامرة، بناء — مجموعة كاملة للسلة بضغطة</div>
+      <div>☀️ <b>وضع فاتح وليلي:</b> يُحفظ اختيارك تلقائيًا</div>
+    </div>
+  </section>
+
+  <footer class="note">
+    🎮 مشروع تعليمي يستخدم واجهات Modrinth و CurseForge و Google Gemini الرسمية — العلامات التجارية لأصحابها.
+    ♾️ النتائج تُجلب دفعة دفعة مباشرة من المصدر. 🔒 كل الطلبات تخرج من متصفحك مباشرة. الترجمة الآلية قد تحتاج مراجعة بسيطة.
+  </footer>
+</div>
+
+<!-- ====== نافذة المتطلبات والتحميل ====== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="المتطلبات والتحميل">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="mTitle">المتطلبات والتحميل</h3>
+      <button class="btn btn-ghost btn-sm" id="mClose" type="button">✕ إغلاق</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ====== عدّاس الصور (Lightbox) ====== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل">
+  <span class="lb-count" dir="ltr" id="lbCount"></span>
+  <button class="lb-close" id="lbClose" type="button" title="إغلاق (Esc)">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" title="السابقة (→)">›</button>
+  <img id="lbImg" alt="صورة من المود بالحجم الكامل" referrerpolicy="no-referrer">
+  <button class="lb-btn lb-next" id="lbNext" type="button" title="التالية (←)">‹</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<div class="cmp-bar hidden" id="cmpBar">
+  <span id="cmpNames"></span>
+  <button class="btn btn-primary btn-sm" id="cmpGo" type="button">⚖️ قارن الآن</button>
+  <button class="btn btn-ghost btn-sm" id="cmpClear" type="button" title="مسح المقارنة">✕</button>
+</div>
+
+<button class="fab" id="fabTop" type="button" title="العودة لأعلى">▲</button>
+
+<script>
+'use strict';
+/* ================== الثوابت والحالة ================== */
+var MR_BASE = 'https://api.modrinth.com/v2';
+var CF_BASE = 'https://api.curseforge.com';
+var GEM_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+var LS = {
+  cfKey: 'mcm_cf_key', gemKey: 'mcm_gem_key', gemModel: 'mcm_gem_model',
+  cfProxy: 'mcm_cf_proxy', tr: 'mcm_tr_cache', trFull: 'mcm_tr_full', favs: 'mcm_favs', basket: 'mcm_basket', recent: 'mcm_recent',
+  theme: 'mcm_theme'
+};
+/* طبّق الثيم المحفوظ فورًا قبل الرسم */
+try { if (localStorage.getItem(LS.theme) === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+var LOADERS = ['forge', 'fabric', 'neoforge', 'quilt'];
+var CF_LOADER_IDS = { forge: 1, fabric: 4, quilt: 5, neoforge: 6 };
+var MAX_RESULTS = 300;
+
+/* التصنيفات (من Modrinth /tag/category) — الأولوية للتصنيفات المطلوبة */
+var CAT_AR = {
+  magic: '✨ سحر', technology: '⚙️ آلات وتكنولوجيا', adventure: '🗺️ مغامرة',
+  worldgen: '🌍 عوالم وتضاريس', mobs: '🐾 كائنات', storage: '📦 تخزين',
+  equipment: '⚔️ معدات', food: '🍖 طعام', decoration: '🪴 ديكور', transportation: '🚄 مواصلات',
+  'game-mechanics': '🎮 ميكانيكا لعب', management: '🗂️ إدارة سيرفرات', minigame: '🎯 ألعاب مصغرة',
+  economy: '💰 اقتصاد', social: '🗣️ اجتماعي', optimization: '⚡ تحسين أداء',
+  utility: '🧰 أدوات مساعدة', library: '📚 مكتبات', cursed: '💀 ملعون'
+};
+var CAT_ORDER = ['magic', 'technology', 'adventure', 'worldgen', 'mobs', 'storage', 'equipment', 'food', 'decoration', 'transportation', 'game-mechanics', 'management', 'minigame', 'economy', 'social', 'optimization', 'utility', 'library', 'cursed'];
+var DL_LABEL = {
+  massive: '🔥 كثير جدًا (مليون+)', popular: '⭐ كثير (100 ألف+)',
+  medium: '📈 متوسط (10–100 ألف)', hidden: '💎 قليلة (<10 آلاف)'
+};
+
+function dlPass(m, mode){
+  if (!mode || mode === 'all') return true;
+  var d = Number(m.downloads) || 0;
+  if (mode === 'massive') return d >= 1e6;
+  if (mode === 'popular') return d >= 1e5 && d < 1e6;
+  if (mode === 'medium') return d >= 1e4 && d < 1e5;
+  if (mode === 'hidden') return d < 1e4;
+  return true;
+}
+
+function catLabel(c){ return CAT_AR[c] || c; }
+
+var results = [];
+var viewResults = [];
+var lastResults = [];
+var favorites = {};
+var basket = {};
+var favsOnly = false;
+var quickQ = '';
+var busy = false;
+var trBusy = false;
+var trCancel = false;
+var searchSeq = 0;
+var liveTimer = null;
+var cfState = '';
+var cfCheckTimer = null;
+var page = { per: 40, cfPer: 40, params: null, mrOffset: 0, cfOffset: 0, mrTotal: 0, cfTotal: 0, mrOn: false, cfOn: false };
+var compare = [];
+var trendResults = [];
+var dotdMod = null;
+
+/* بقات جاهزة — مودات مختارة من Modrinth (تم التحقق من كل الأسماء) */
+var PACKS = {
+  perf: { name: '⚡ بقة الأداء', slugs: ['sodium', 'lithium', 'ferrite-core', 'entityculling', 'immediatelyfast', 'modernfix', 'iris', 'dynamic-fps'] },
+  adventure: { name: '⚔️ بقة المغامرة', slugs: ['terralith', 'when-dungeons-arise', 'waystones', 'better-combat', 'corpse', 'comforts', 'sophisticated-backpacks', 'yungs-better-dungeons'] },
+  build: { name: '🏗️ بقة البناء', slugs: ['create', 'worldedit', 'distanthorizons', 'carry-on', 'chipped', 'handcrafted', 'supplementaries'] }
+};
+
+/* ================== أدوات مساعدة ================== */
+function $(id){ return document.getElementById(id); }
+
+function esc(s){
+  return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function UserError(m){ this.message = m; }
+UserError.prototype = Object.create(Error.prototype);
+
+function fetchT(url, opts, ms){
+  ms = ms || 25000;
+  var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms) : null;
+  var o = opts || {};
+  if (ctrl) o.signal = ctrl.signal;
+  return fetch(url, o).then(function(r){
+    if (timer) clearTimeout(timer);
+    return r;
+  }).catch(function(e){
+    if (timer) clearTimeout(timer);
+    throw e;
+  });
+}
+
+function toast(msg, type){
+  var t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.className = 'toast'; }, 4200);
+}
+
+function fmtNum(n){
+  n = Number(n) || 0;
+  if (n >= 1e9) return (n / 1e9).toFixed(1) + ' مليار';
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + ' مليون';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + ' ألف';
+  return String(n);
+}
+
+function fmtDate(iso){
+  try { return new Date(iso).toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  catch (e) { return ''; }
+}
+
+function fmtSize(b){
+  b = Number(b) || 0;
+  if (!b) return '';
+  if (b < 1024) return b + ' بايت';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' ك.ب';
+  return (b / 1048576).toFixed(1) + ' م.ب';
+}
+
+function hashStr(s){
+  var h = 0;
+  s = String(s || '');
+  for (var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; }
+  return String(h >>> 0);
+}
+
+/* ================== ذاكرة الترجمة المؤقتة ================== */
+function cacheKeyOf(m){ return m.source + ':' + m.id + ':' + hashStr(m.desc || ''); }
+
+function trCacheGet(key){
+  try {
+    var c = JSON.parse(localStorage.getItem(LS.tr) || '{}');
+    return c[key] ? c[key].t : null;
+  } catch (e) { return null; }
+}
+
+function trCacheSet(key, t){
+  try {
+    var c = JSON.parse(localStorage.getItem(LS.tr) || '{}');
+    var keys = Object.keys(c);
+    if (keys.length > 400){
+      keys.sort(function(a, b){ return c[a].at - c[b].at; });
+      keys.slice(0, keys.length - 300).forEach(function(k){ delete c[k]; });
+    }
+    c[key] = { t: t, at: Date.now() };
+    localStorage.setItem(LS.tr, JSON.stringify(c));
+  } catch (e) {}
+}
+
+function applyTrCache(){
+  results.forEach(function(m){
+    if (m.desc && !m.tr){
+      var c = trCacheGet(cacheKeyOf(m));
+      if (c) m.tr = c;
+    }
+  });
+}
+
+/* ================== الترجمة الكاملة (العرض الفاخر) والترجمة الفورية المجانية ================== */
+function trFullKey(m){ return 'full:' + (m.source || '') + ':' + (m.id || m.slug || ''); }
+function trFullGet(key){
+  try {
+    var o = JSON.parse(localStorage.getItem(LS.trFull) || '{}');
+    if (o && typeof o === 'object' && !Array.isArray(o)) return o[key] || null;
+  } catch (e) {}
+  return null;
+}
+function trFullSet(key, t){
+  try {
+    var o = JSON.parse(localStorage.getItem(LS.trFull) || '{}');
+    if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+    o[key] = t;
+    var ks = Object.keys(o);
+    while (ks.length > 40){ delete o[ks.shift()]; }
+    localStorage.setItem(LS.trFull, JSON.stringify(o));
+  } catch (e) {}
+}
+
+/* تقسيم النص الطويل إلى أجزاء صغيرة على حدود الأسطر/المسافات */
+function gtxChunk(text, max){
+  var parts = [], cur = '';
+  String(text || '').split(/\n/).forEach(function(line){
+    while (line.length > max){
+      var cut = line.lastIndexOf(' ', max);
+      if (cut < max * 0.5) cut = max;
+      if (cur){ parts.push(cur); cur = ''; }
+      parts.push(line.slice(0, cut));
+      line = line.slice(cut).replace(/^ +/, '');
+    }
+    if ((cur ? cur.length + 1 : 0) + line.length > max){ if (cur) parts.push(cur); cur = line; }
+    else cur = cur ? (cur + '\n' + line) : line;
+  });
+  if (cur) parts.push(cur);
+  return parts;
+}
+
+/* ترجمة فورية مجانية بدون مفتاح (نقطة ترجمة Google العامة) — مقسمة ومتسلسلة */
+function gtxTranslate(text){
+  var chunks = gtxChunk(text, 1400).filter(function(c){ return c.trim(); });
+  if (!chunks.length) return Promise.resolve('');
+  function one(c, tryN){
+    var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(c);
+    return fetchT(url, { headers: { 'Accept': 'application/json' } }).then(function(r){
+      if (!r.ok) throw new UserError('الترجمة الفورية (HTTP ' + r.status + ')');
+      return r.json();
+    }).then(function(d){
+      if (!d || !d[0] || !d[0].length) throw new UserError('رد غير صالح من الترجمة الفورية');
+      return d[0].map(function(seg){ return (seg && seg[0]) || ''; }).join('');
+    }).catch(function(e){
+      /* محاولة إعادة واحدة لكل جزء عند فشل عابر (حد الطلبات/الشبكة) */
+      if (!tryN){
+        return new Promise(function(res){ setTimeout(res, 1200); }).then(function(){ return one(c, 1); });
+      }
+      throw e;
+    });
+  }
+  var out = '', p = Promise.resolve();
+  chunks.forEach(function(c){
+    p = p.then(function(){ return one(c).then(function(t){ out += (out ? '\n' : '') + t; }); });
+  });
+  return p.then(function(){ return out; });
+}
+
+/* ترجمة نص واحد: Gemini إن توفر مفتاح (وأعاد محاولة فورية عند فشله)، وإلا الترجمة الفورية */
+function translateTextSmart(text, title){
+  if (gemKey()){
+    return gemCall([{ i: 0, title: title || '', text: String(text || '') }]).then(function(arr){
+      var ar = null;
+      (arr || []).forEach(function(row){ if (row && row.i === 0 && row.ar) ar = row.ar; });
+      if (!ar) throw new UserError('لم تصل ترجمة صالحة من Gemini');
+      return { ar: ar, via: 'عبر Gemini' };
+    }).catch(function(){
+      return gtxTranslate(text).then(function(ar){ return { ar: ar, via: 'فوريًا (تعذّر Gemini)' }; });
+    });
+  }
+  return gtxTranslate(text).then(function(ar){ return { ar: ar, via: 'فوريًا بدون مفتاح' }; });
+}
+
+/* تحويل وصف CurseForge (HTML) إلى نص مقروء */
+function htmlToText(html){
+  var s = String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h[1-6]|li|tr|table|ul|ol|blockquote|pre)>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '• ')
+    .replace(/<h[1-6][^>]*>/gi, '\n\n');
+  s = s.replace(/<[^>]+>/g, '');
+  var t = document.createElement('textarea');
+  t.innerHTML = s;
+  return (t.value || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/* تنظيف ماركداون وHTML قبل الترجمة حتى تخرج العربية نصًا مقروءًا بلا رموز */
+function mdStrip(s){
+  return String(s || '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/```[\s\S]*?```/g, '\n')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^[ \t]*>[ \t]?/gm, '')
+    .replace(/^[-*_]{3,}[ \t]*$/gm, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{2,}/g, '\n\n')
+    .trim();
+}
+
+/* عرض آمن مبسّط لوصف Modrinth (ماركداون) — تهريب كامل ثم تحويلات محدودة */
+function mdLite(src){
+  var s = esc(String(src || '')).replace(/\r\n?/g, '\n');
+  s = s.replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, '🖼️ <a href="$2" target="_blank" rel="noopener">$1 أو صورة</a>');
+  s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  var lines = s.split('\n'), out = [], inCode = false, codeBuf = [], inList = false;
+  function flushList(){ if (inList){ out.push('</ul>'); inList = false; } }
+  lines.forEach(function(ln){
+    if (/^```/.test(ln)){
+      if (inCode){ out.push('<pre><code>' + codeBuf.join('\n') + '</code></pre>'); codeBuf = []; inCode = false; }
+      else { flushList(); inCode = true; }
+      return;
+    }
+    if (inCode){ codeBuf.push(ln); return; }
+    var h = ln.match(/^(#{1,4})\s+(.*)$/);
+    if (h){ flushList(); out.push('<h' + h[1].length + '>' + h[2] + '</h' + h[1].length + '>'); return; }
+    if (/^\s*[-*+]\s+/.test(ln)){
+      if (!inList){ out.push('<ul>'); inList = true; }
+      out.push('<li>' + ln.replace(/^\s*[-*+]\s+/, '') + '</li>');
+      return;
+    }
+    flushList();
+    out.push(ln.trim() ? '<p>' + ln + '</p>' : '');
+  });
+  if (inCode && codeBuf.length) out.push('<pre><code>' + codeBuf.join('\n') + '</code></pre>');
+  flushList();
+  return out.join('\n');
+}
+
+/* ================== المفضلة ================== */
+function favKeyOf(m){ return (m.source || '') + ':' + (m.slug || m.id || m.title || ''); }
+
+function loadFavs(){
+  try {
+    favorites = JSON.parse(localStorage.getItem(LS.favs) || '{}');
+    if (!favorites || typeof favorites !== 'object' || Array.isArray(favorites)) favorites = {};
+  } catch (e) { favorites = {}; }
+}
+
+function saveFavs(){
+  try { localStorage.setItem(LS.favs, JSON.stringify(favorites)); } catch (e) {}
+}
+
+function updateFavCount(){
+  var n = Object.keys(favorites).length;
+  $('favToggle').innerHTML = '⭐ المفضلة' + (n ? ' (' + n + ')' : '');
+}
+
+function toggleFav(m, btn){
+  var k = favKeyOf(m);
+  var had = !!favorites[k];
+  if (had){
+    delete favorites[k];
+    toast('🗑 أُزيل «' + m.title + '» من المفضلة');
+  } else {
+    favorites[k] = {
+      source: m.source, id: m.id, slug: m.slug, title: m.title, author: m.author,
+      desc: m.desc, icon: m.icon, downloads: m.downloads, updated: m.updated,
+      loaders: m.loaders, pageUrl: m.pageUrl, tr: m.tr || null, at: Date.now()
+    };
+    toast('⭐ أُضيف «' + m.title + '» إلى المفضلة', 'ok');
+  }
+  saveFavs();
+  updateFavCount();
+  if (favsOnly) renderFavsView();
+  else if (btn){
+    var now = !!favorites[k];
+    btn.classList.toggle('on', now);
+    btn.textContent = now ? '⭐' : '☆';
+  }
+}
+
+function renderFavsView(){
+  var arr = Object.keys(favorites).map(function(k){ return favorites[k]; });
+  arr.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+  results = arr;
+  renderResults();
+  updateToolbar();
+  showSrcErrors([]);
+  if (!results.length) $('empty').classList.remove('hidden');
+  else $('empty').classList.add('hidden');
+}
+
+/* ================== سلة المودات ================== */
+function loadBasket(){
+  try {
+    basket = JSON.parse(localStorage.getItem(LS.basket) || '{}');
+    if (!basket || typeof basket !== 'object' || Array.isArray(basket)) basket = {};
+  } catch (e) { basket = {}; }
+}
+
+function saveBasket(){
+  try { localStorage.setItem(LS.basket, JSON.stringify(basket)); } catch (e) {}
+}
+
+function updateBasketCount(){
+  var n = Object.keys(basket).length;
+  $('basketBtn').innerHTML = '📥 السلة' + (n ? ' (' + n + ')' : '');
+}
+
+function toggleBasket(m, btn){
+  var k = favKeyOf(m);
+  if (basket[k]){
+    delete basket[k];
+    toast('🗑 أُزيل «' + m.title + '» من السلة');
+  } else {
+    basket[k] = {
+      source: m.source, id: m.id, slug: m.slug, title: m.title, author: m.author,
+      desc: m.desc, icon: m.icon, downloads: m.downloads, updated: m.updated,
+      loaders: m.loaders, pageUrl: m.pageUrl, tr: m.tr || null, at: Date.now()
+    };
+    toast('📥 أُضيف «' + m.title + '» إلى السلة', 'ok');
+  }
+  saveBasket();
+  updateBasketCount();
+  if (btn) btn.textContent = basket[k] ? '✓ في السلة' : '📥 السلة';
+}
+
+function buildChecklist(){
+  var arr = Object.keys(basket).map(function(k){ return basket[k]; });
+  var lines = ['# قائمة مودات ماين كرافت — ' + arr.length + ' مود', ''];
+  arr.forEach(function(x){
+    lines.push('- [ ] ' + (x.title || '') + ' (' + (x.source === 'modrinth' ? 'Modrinth' : 'CurseForge') + ')' + (x.pageUrl ? ' — ' + x.pageUrl : ''));
+  });
+  lines.push('', 'ملاحظة: راجع «📦 المتطلبات والتحميل» لكل مود قبل التشغيل — بعض المودات تحتاج مكتبات مثل Fabric API.');
+  return lines.join('\n');
+}
+
+function basketModalHTML(){
+  var arr = Object.keys(basket).map(function(k){ return basket[k]; });
+  arr.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+  if (!arr.length){
+    return '<p class="mm-none">السلة فارغة — أضف مودات بزر «📥 السلة» الموجود على كل كرت نتائج، ثم اجمعها في قائمة تثبيت واحدة.</p>';
+  }
+  var h = arr.map(function(x){
+    var k = favKeyOf(x);
+    return '<div class="bk-row">' +
+      (x.icon
+        ? '<div class="dep-icon"><img src="' + esc(x.icon) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"></div>'
+        : '<div class="dep-icon">🧱</div>') +
+      '<div class="dep-info"><b>' + esc(x.title) + '</b>' +
+      '<span class="m-sub">' + (x.source === 'modrinth' ? 'Modrinth' : 'CurseForge') + ' · ⬇ ' + fmtNum(x.downloads) + '</span></div>' +
+      '<div class="dep-actions">' +
+      '<button class="btn btn-ghost btn-sm" data-openbk="' + esc(k) + '" type="button">📦 المتطلبات</button>' +
+      (x.pageUrl ? '<a class="btn btn-ghost btn-sm" href="' + esc(x.pageUrl) + '" target="_blank" rel="noopener">↗</a>' : '') +
+      '<button class="btn btn-ghost btn-sm" data-rmbk="' + esc(k) + '" type="button" title="إزالة">🗑</button>' +
+      '</div></div>';
+  }).join('');
+  h += '<div class="basket-act">' +
+    '<button class="btn btn-primary btn-sm" data-bkact="copy" type="button">📋 نسخ قائمة التثبيت</button>' +
+    '<button class="btn btn-ghost btn-sm" data-bkact="txt" type="button">💾 تنزيل ملف نصي</button>' +
+    '<button class="btn btn-ghost btn-sm" data-bkact="clear" type="button">🗑 تفريغ السلة</button>' +
+    '</div>';
+  h += '<p class="hint">💡 انسخ القائمة والصقها في واتساب أو ديسكورد أو ملاحظاتك — ثم حمّل كل مود من صفحته، ولا تنسَ المتطلبات.</p>';
+  return h;
+}
+
+function renderBasketModal(){
+  $('mTitle').textContent = '📥 سلة المودات (' + Object.keys(basket).length + ')';
+  $('mBody').innerHTML = basketModalHTML();
+  $('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+/* ================== مقارنة المودات (حتى 3) ================== */
+function inCompare(m){
+  var k = favKeyOf(m);
+  for (var i = 0; i < compare.length; i++){ if (favKeyOf(compare[i]) === k) return i; }
+  return -1;
+}
+
+function toggleCompare(m, btn){
+  var i = inCompare(m);
+  if (i !== -1){
+    compare.splice(i, 1);
+    toast('⚖️ أُزيل «' + m.title + '» من المقارنة');
+  } else if (compare.length >= 3){
+    toast('⚖️ الحد الأقصى 3 مودات — أزل واحدًا أولًا', 'warn');
+    return;
+  } else {
+    compare.push(m);
+    toast('⚖️ أُضيف «' + m.title + '» للمقارنة (' + compare.length + '/3)', 'ok');
+  }
+  /* حدّث زر هذا الكرت فقط بدل إعادة رسم الشبكة كلها */
+  if (btn) btn.textContent = (inCompare(m) !== -1) ? '✓ مقارنة' : '⚖️ قارن';
+  updateCompareBar();
+}
+
+function updateCompareBar(){
+  var bar = $('cmpBar');
+  if (!compare.length){ bar.classList.add('hidden'); return; }
+  $('cmpNames').textContent = compare.map(function(m){ return m.title; }).join(' × ');
+  bar.classList.remove('hidden');
+}
+
+function compareModal(){
+  if (compare.length < 2){ toast('⚖️ أضف مودين على الأقل للمقارنة', 'warn'); return; }
+  $('mTitle').textContent = '⚖️ مقارنة المودات (' + compare.length + ')';
+  $('mBody').innerHTML = cmpTableHTML();
+  $('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function cmpHeader(m){
+  return '<th class="cmp-th"><div class="cmp-ic">' + (m.icon ? '<img src="' + esc(m.icon) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '🧱') + '</div><b>' + esc(m.title) + '</b></th>';
+}
+
+function cmpRow(label, cells){
+  return '<tr><td class="lbl">' + label + '</td>' + cells.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>';
+}
+
+function cmpTableHTML(){
+  var ms = compare;
+  var rows = '';
+  rows += cmpRow('المصدر', ms.map(function(m){ return '<span class="src-badge ' + (m.source === 'modrinth' ? 'mr' : 'cf') + '">' + (m.source === 'modrinth' ? 'Modrinth' : 'CurseForge') + '</span>'; }));
+  rows += cmpRow('الكاتب', ms.map(function(m){ return esc(m.author || '—'); }));
+  rows += cmpRow('التحميلات', ms.map(function(m){ return '⬇ ' + fmtNum(m.downloads); }));
+  rows += cmpRow('المتابعات', ms.map(function(m){ return m.follows ? '⭐ ' + fmtNum(m.follows) : '—'; }));
+  rows += cmpRow('آخر تحديث', ms.map(function(m){ return '📅 ' + (fmtDate(m.updated) || '—'); }));
+  rows += cmpRow('المحمّلات', ms.map(function(m){
+    return (m.loaders || []).length ? m.loaders.map(function(l){ return '<span class="loader-chip">' + esc(l) + '</span>'; }).join(' ') : '—';
+  }));
+  rows += cmpRow('التشغيل', ms.map(function(m){ return sideChips(m) || '—'; }));
+  rows += cmpRow('الوصف', ms.map(function(m){
+    return '<span style="white-space:normal">' + esc((m.tr || m.desc || '—').slice(0, 180)) + '</span>';
+  }));
+  rows += cmpRow('الإجراءات', ms.map(function(m, i){
+    return '<div class="dep-actions"><button class="btn btn-primary btn-sm" data-cmpdep="' + i + '" type="button">📦 المتطلبات</button>' +
+      '<a class="btn btn-ghost btn-sm" href="' + esc(m.pageUrl) + '" target="_blank" rel="noopener">↗</a></div>';
+  }));
+  return '<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th style="width:90px">الميزة</th>' + ms.map(cmpHeader).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+/* ================== نسخ وتنزيل ================== */
+function copyFallback(t){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){ return true; }).catch(function(){ return copyFallback(t); });
+  }
+  return Promise.resolve(copyFallback(t));
+}
+
+function downloadText(name, text){
+  try {
+    var b = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }, 800);
+    toast('📥 نُزّل الملف: ' + name, 'ok');
+  } catch (e) { toast('تعذر التنزيل', 'err'); }
+}
+
+/* ================== مؤشرات ذكية ================== */
+function updateBadge(m){
+  var t = Date.parse(m.updated || '');
+  if (!t) return '';
+  var days = (Date.now() - t) / 864e5;
+  if (days <= 90) return '<span class="stat-badge fresh">✅ محدَّث حديثًا</span>';
+  if (days > 730) return '<span class="stat-badge stale">💤 بلا تحديث منذ ' + Math.round(days / 365) + ' سنة</span>';
+  return '';
+}
+
+function sideChips(m){
+  if (m.source !== 'modrinth') return '';
+  var c = m.client, s = m.server;
+  if (!c && !s) return '';
+  var ok = function(v){ return v === 'required' || v === 'optional'; };
+  var cok = ok(c), sok = ok(s);
+  if (cok && sok) return '<span class="side-chip">🖥️🌐 عميل + سيرفر</span>';
+  if (cok && !sok) return '<span class="side-chip">🖥️ عميل فقط</span>';
+  if (!cok && sok) return '<span class="side-chip">🌐 سيرفر فقط</span>';
+  return '';
+}
+
+/* ================== بحثك السابق ================== */
+function saveRecent(q){
+  if (!q) return;
+  try {
+    var r = [];
+    try { r = JSON.parse(localStorage.getItem(LS.recent) || '[]'); } catch (e) {}
+    r = r.filter(function(x){ return x !== q; });
+    r.unshift(q);
+    r = r.slice(0, 8);
+    localStorage.setItem(LS.recent, JSON.stringify(r));
+  } catch (e) {}
+  renderRecent();
+}
+
+function renderRecent(){
+  var r = [];
+  try { r = JSON.parse(localStorage.getItem(LS.recent) || '[]'); } catch (e) {}
+  var box = $('recentChips');
+  if (!r.length){ box.innerHTML = ''; box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = '<span class="lbl">🕘 بحثك السابق:</span>' + r.map(function(q){
+    return '<button class="chip-btn" data-q="' + esc(q) + '" type="button">' + esc(q) + '</button>';
+  }).join('') + '<button class="chip-btn danger" data-clear="1" type="button">✕ مسح</button>';
+}
+
+/* ================== الفلاتر النشطة ================== */
+function renderActiveFilters(){
+  var box = $('activeFilters');
+  if (!box) return;
+  var p = readParams();
+  var chips = [];
+  if (p.cat && p.cat !== 'all') chips.push({ t: catLabel(p.cat), a: 'cat' });
+  if (p.dlf && p.dlf !== 'all') chips.push({ t: DL_LABEL[p.dlf] || p.dlf, a: 'dlf' });
+  if (p.loader && p.loader !== 'all') chips.push({ t: 'محمّل: ' + p.loader, a: 'loader' });
+  if (p.ver && p.ver !== 'all') chips.push({ t: 'إصدار: ' + p.ver, a: 'ver' });
+  if (!chips.length){ box.innerHTML = ''; box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = '<span class="lbl">فلاتر نشطة:</span>' + chips.map(function(c){
+    return '<button class="chip-btn active-flt" data-flt="' + c.a + '" type="button" title="إزالة هذا الفلتر">' + esc(c.t) + ' ✕</button>';
+  }).join('') + '<button class="chip-btn danger" data-flt="all" type="button" title="إزالة كل الفلاتر والعودة للبحث العادي">🧹 مسح الكل</button>';
+}
+
+/* ================== المفاتيح والإعدادات ================== */
+function cfKey(){ return $('cfKey').value.trim(); }
+function gemKey(){ return $('gemKey').value.trim(); }
+
+function updateKeyDots(){
+  var g = gemKey() ? '✓' : '✗';
+  var cfHtml;
+  if (!cfKey()) cfHtml = '<b class="no">✗</b>';
+  else if (cfState === 'ok') cfHtml = '<b class="ok">✓ صالح</b>';
+  else if (cfState === 'bad') cfHtml = '<b class="no">✗ غير صالح</b>';
+  else cfHtml = '<b class="no">؟</b>';
+  $('keyDots').innerHTML = '🔑 CurseForge ' + cfHtml + ' · Gemini <b class="' + (gemKey() ? 'ok' : 'no') + '">' + g + '</b>';
+}
+
+/* التحقق التلقائي من مفتاح CurseForge (طلب خفيف بعد توقف الكتابة) */
+function scheduleCfCheck(){
+  clearTimeout(cfCheckTimer);
+  cfCheckTimer = setTimeout(function(){
+    var k = cfKey();
+    if (!k){ cfState = ''; updateKeyDots(); return; }
+    cfFetch('/v1/games?gameId=432').then(function(r){
+      cfState = r.ok ? 'ok' : (r.status === 401 || r.status === 403 ? 'bad' : '');
+    }).catch(function(){ cfState = ''; }).then(updateKeyDots);
+  }, 900);
+}
+
+function saveSettings(){
+  try {
+    localStorage.setItem(LS.cfKey, cfKey());
+    localStorage.setItem(LS.gemKey, gemKey());
+    localStorage.setItem(LS.gemModel, $('gemModel').value);
+    localStorage.setItem(LS.cfProxy, $('cfProxy').checked ? '1' : '0');
+  } catch (e) {}
+  updateKeyDots();
+}
+
+function restoreSettings(){
+  try {
+    $('cfKey').value = localStorage.getItem(LS.cfKey) || '';
+    $('gemKey').value = localStorage.getItem(LS.gemKey) || '';
+    var model = localStorage.getItem(LS.gemModel);
+    if (model) $('gemModel').value = model;
+    $('cfProxy').checked = localStorage.getItem(LS.cfProxy) !== '0';
+  } catch (e) {}
+  updateKeyDots();
+}
+
+/* ================== الوضع الفاتح / الليلي ================== */
+function applyThemeBtn(){
+  $('themeBtn').textContent = document.documentElement.classList.contains('light') ? '🌙 ليلي' : '☀️ فاتح';
+}
+function toggleTheme(){
+  var light = document.documentElement.classList.toggle('light');
+  try { localStorage.setItem(LS.theme, light ? 'light' : 'dark'); } catch (e) {}
+  applyThemeBtn();
+}
+
+/* ================== استدعاءات API ================== */
+function mrFetchJson(url){
+  return fetchT(url, { headers: { 'Accept': 'application/json' } }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      return { status: r.status, ok: r.ok, data: d };
+    });
+  });
+}
+
+function cfFetch(path, opts){
+  var useProxy = $('cfProxy').checked;
+  function go(proxy){
+    var url = CF_BASE + path;
+    if (proxy) url = 'https://corsproxy.io/?url=' + encodeURIComponent(url);
+    var o = {
+      method: (opts && opts.method) || 'GET',
+      headers: { 'x-api-key': cfKey(), 'Accept': 'application/json' }
+    };
+    if (opts && opts.body){
+      o.body = JSON.stringify(opts.body);
+      o.headers['Content-Type'] = 'application/json';
+    }
+    return fetchT(url, o);
+  }
+  function parse(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      return { status: r.status, ok: r.ok, data: d };
+    });
+  }
+  if (!useProxy) return go(false).then(parse);
+  return go(true).then(parse).catch(function(e){
+    return go(false).then(parse).catch(function(){
+      throw new UserError('تعذر الوصول إلى CurseForge — جرّب تفعيل وسيط CORS من الإعدادات أو تحقق من الإنترنت (' + (e.message || e) + ')');
+    });
+  });
+}
+
+/* خريطة تصنيفات CurseForge (تُجلب مرة واحدة) لمطابقة تصنيف Modrinth المختار */
+var cfCatMapP = null;
+function cfCatResolve(cat){
+  if (!cfCatMapP){
+    cfCatMapP = cfFetch('/v1/categories?gameId=432&classId=6').then(function(r){
+      var map = {};
+      ((r && r.data) || []).forEach(function(c){
+        if (c && c.slug) map[String(c.slug).toLowerCase()] = c.id;
+        if (c && c.name) map[String(c.name).toLowerCase()] = c.id;
+      });
+      return map;
+    }).catch(function(){ return {}; });
+  }
+  return cfCatMapP.then(function(map){ return map[String(cat).toLowerCase()] || null; });
+}
+
+/* ================== البحث ================== */
+function normMR(h){
+  var loaders = (h.categories || []).filter(function(c){ return LOADERS.indexOf(c) !== -1; });
+  return {
+    source: 'modrinth', id: h.project_id || h.slug, slug: h.slug,
+    title: h.title || h.slug, author: h.author || '',
+    desc: h.description || '', icon: h.icon_url || '',
+    downloads: h.downloads || 0, follows: h.follows || 0, updated: h.date_modified || h.date_created || '',
+    client: h.client_side || '', server: h.server_side || '',
+    loaders: loaders, tr: null, pageUrl: 'https://modrinth.com/mod/' + h.slug
+  };
+}
+
+function normCF(m){
+  var loaders = [];
+  (m.latestFilesIndexes || []).forEach(function(f){
+    if (f.loaderName){
+      var l = String(f.loaderName).toLowerCase();
+      if (loaders.indexOf(l) === -1) loaders.push(l);
+    }
+  });
+  return {
+    source: 'curseforge', id: m.id, slug: m.slug,
+    title: m.name || m.slug, author: (m.authors && m.authors[0] && m.authors[0].name) || '',
+    desc: m.summary || '', icon: (m.logo && (m.logo.thumbnailUrl || m.logo.url)) || '',
+    downloads: m.downloadCount || 0, updated: m.dateModified || m.dateCreated || '',
+    loaders: loaders.slice(0, 4), tr: null,
+    pageUrl: 'https://www.curseforge.com/minecraft/mc-mods/' + m.slug
+  };
+}
+
+function mrIndexFor(sort, q){
+  if (sort === 'relevance') return q ? 'relevance' : 'downloads';
+  return sort;
+}
+
+function cfSortField(sort){
+  /* وفق توثيق CurseForge الرسمي: 13=Relevancy 6=TotalDownloads 2=Popularity 11=ReleaseDate 3=LastUpdated */
+  if (sort === 'downloads') return 6;
+  if (sort === 'follows') return 2;
+  if (sort === 'newness') return 11;
+  if (sort === 'updated') return 3;
+  return 13;
+}
+
+function mrSearch(q, loader, sort, ver, limit, offset, cat){
+  var facets = [['project_type:mod']];
+  if (loader !== 'all') facets.push(['categories:' + loader]);
+  if (cat && cat !== 'all') facets.push(['categories:' + cat]);
+  if (ver && ver !== 'all') facets.push(['versions:' + ver]);
+  var url = MR_BASE + '/search?limit=' + limit + '&offset=' + offset +
+    '&index=' + mrIndexFor(sort, q) + '&facets=' + encodeURIComponent(JSON.stringify(facets));
+  if (q) url += '&query=' + encodeURIComponent(q);
+  return mrFetchJson(url).then(function(r){
+    if (!r.ok) throw new UserError('Modrinth (' + r.status + '): ' + ((r.data && r.data.error) || 'فشل البحث'));
+    var d = r.data || {};
+    return { list: (d.hits || []).map(normMR), total: d.total_hits || 0 };
+  });
+}
+
+function cfSearch(q, loader, sort, ver, size, index, catId){
+  if (!cfKey()) return Promise.reject(new UserError('أضف مفتاح CurseForge API من «الإعدادات» أعلى الصفحة لعرض موداته'));
+  function build(withLoader){
+    var path = '/v1/mods/search?gameId=432&classId=6&pageSize=' + size + '&index=' + index + '&sortOrder=desc';
+    if (q) path += '&searchFilter=' + encodeURIComponent(q);
+    if (ver && ver !== 'all') path += '&gameVersion=' + encodeURIComponent(ver);
+    if (catId) path += '&categories=' + catId;
+    path += '&sortField=' + cfSortField(sort);
+    if (withLoader && loader !== 'all') path += '&modLoaderType=' + CF_LOADER_IDS[loader];
+    return path;
+  }
+  function run(path){
+    return cfFetch(path).then(function(r){
+      /* إن رُفض فلتر المحمّل دون تحديد إصدار، أعد المحاولة بدونه */
+      if (!r.ok && r.status === 400 && path.indexOf('modLoaderType') !== -1 && (!ver || ver === 'all')){
+        return run(path.replace(/&modLoaderType=\d+/, ''));
+      }
+      if (!r.ok) throw new UserError('CurseForge (' + r.status + '): ' + ((r.data && (r.data.error || r.data.message)) || 'تحقق من صلاحية المفتاح'));
+      var d = r.data || {};
+      var pg = d.pagination || {};
+      return { list: (d.data || []).map(normCF), total: pg.totalCount || (d.data || []).length };
+    });
+  }
+  return run(build(true));
+}
+
+/* ================== دمج النتائج ================== */
+function interleave(a, b){
+  var out = [], i;
+  for (i = 0; i < Math.max(a.length, b.length); i++){
+    if (a[i]) out.push(a[i]);
+    if (b[i]) out.push(b[i]);
+  }
+  return out;
+}
+
+function dedupeKeepBest(all){
+  var byKey = {}, out = [];
+  all.forEach(function(m){
+    var k = (m.slug || m.title || '').toLowerCase().trim();
+    if (!k){ out.push({ m: m, srcs: {} }); return; }
+    var e = byKey[k];
+    if (!e){ e = { m: m, srcs: {} }; e.srcs[m.source] = 1; byKey[k] = e; out.push(e); return; }
+    e.srcs[m.source] = 1;
+    if (m.downloads > e.m.downloads) e.m = m;
+  });
+  return out.map(function(e){
+    var m = e.m;
+    var srcs = Object.keys(e.srcs);
+    if (srcs.length > 1){
+      var me = m.source === 'modrinth' ? 'Modrinth' : 'CurseForge';
+      var other = srcs.filter(function(s){ return s !== m.source; })
+        .map(function(s){ return s === 'modrinth' ? 'Modrinth' : 'CurseForge'; }).join(' + ');
+      if (other && other !== me) m.alsoOn = other;
+    }
+    return m;
+  });
+}
+
+function mergeAndClean(mr, cf, sort){
+  var all;
+  if (sort === 'downloads') all = mr.concat(cf).sort(function(a, b){ return b.downloads - a.downloads; });
+  else if (sort === 'updated' || sort === 'newness') all = mr.concat(cf).sort(function(a, b){
+    return (Date.parse(b.updated) || 0) - (Date.parse(a.updated) || 0);
+  });
+  else all = interleave(mr, cf);
+  return dedupeKeepBest(all);
+}
+
+/* ================== حالة التقليب ================== */
+function mrMore(){ return page.mrOn && page.mrOffset < page.mrTotal; }
+function cfMore(){ return page.cfOn && page.cfOffset < page.cfTotal; }
+function hasMore(){
+  return !favsOnly && results.length > 0 && results.length < MAX_RESULTS && (mrMore() || cfMore());
+}
+
+/* ================== العرض ================== */
+function iconHtml(m, clickable){
+  return '<div class="m-icon' + (clickable ? ' clickable' : '') + '"' +
+    (clickable ? ' data-act="fancy" title="افتح العرض الفاخر — صور المود ولقطاته + شرح كامل مترجم"' : '') + '>' +
+    '<span class="m-icon-ph">🧱</span>' +
+    (m.icon ? '<img src="' + esc(m.icon) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '') +
+    '</div>';
+}
+
+function cardHTML(m, idx){
+  var srcCls = m.source === 'modrinth' ? 'mr' : 'cf';
+  var srcName = m.source === 'modrinth' ? 'Modrinth' : 'CurseForge';
+  var isAr = m.tr && /[\u0600-\u06FF]/.test(m.tr);
+  var isFav = !!favorites[favKeyOf(m)];
+  var loaders = (m.loaders || []).map(function(l){
+    return '<span class="loader-chip">' + esc(l) + '</span>';
+  }).join('');
+  return '<div class="mod-card" data-idx="' + idx + '">' +
+    '<div class="m-head">' + iconHtml(m, true) +
+      '<div class="m-titles"><h3 class="fancy-link" data-act="fancy" title="افتح العرض الفاخر — صور المود ولقطاته + شرح كامل مترجم">' + esc(m.title) + '</h3>' +
+      '<div class="m-sub">' + esc(m.author || '—') + ' · <span class="src-badge ' + srcCls + '">' + srcName + '</span>' +
+      (m.alsoOn ? ' <span class="also-chip">+ ' + esc(m.alsoOn) + '</span>' : '') + '</div></div>' +
+      '<button class="fav-btn' + (isFav ? ' on' : '') + '" data-act="fav" type="button" title="إضافة / إزالة من المفضلة">' + (isFav ? '⭐' : '☆') + '</button>' +
+    '</div>' +
+    '<div class="m-stats">' +
+      '<span>⬇ ' + fmtNum(m.downloads) + '</span>' +
+      (m.follows ? '<span>⭐ ' + fmtNum(m.follows) + '</span>' : '') +
+      '<span>📅 ' + fmtDate(m.updated) + '</span>' +
+      (m.tr ? '<span class="badge-ai">✨ مترجم</span>' : '') +
+      sideChips(m) +
+      updateBadge(m) +
+    '</div>' +
+    (loaders ? '<div class="m-loaders">' + loaders + '</div>' : '') +
+    '<p class="m-desc' + (isAr ? ' ar' : '') + '" title="' + esc(m.desc) + '">' + esc(m.tr || m.desc || 'بدون وصف') + '</p>' +
+    '<div class="m-actions">' +
+      '<button class="btn btn-ghost btn-sm" data-act="fancy" type="button" title="صور المود ولقطاته + الشرح الكامل مترجمًا للعربية">🖼️ عرض فاخر</button>' +
+      '<button class="btn btn-primary btn-sm" data-act="deps" type="button">📦 المتطلبات</button>' +
+      '<button class="btn btn-ghost btn-sm" data-act="basket" type="button" title="أضف إلى سلة التثبيت">' + (basket[favKeyOf(m)] ? '✓ في السلة' : '📥 السلة') + '</button>' +
+      '<button class="btn btn-ghost btn-sm" data-act="cmp" type="button" title="أضف للمقارنة (حتى 3)">' + (inCompare(m) !== -1 ? '✓ مقارنة' : '⚖️ قارن') + '</button>' +
+      '<button class="btn btn-ghost btn-sm" data-act="tr" type="button"' + (m.desc ? '' : ' disabled') + ' title="ترجمة الوصف — Gemini أو فورية بدون مفتاح">✨ ترجمة</button>' +
+      '<a class="btn btn-ghost btn-sm" href="' + esc(m.pageUrl) + '" target="_blank" rel="noopener">↗ الصفحة</a>' +
+    '</div></div>';
+}
+
+function renderResults(){
+  var grid = $('grid');
+  var dlf = (page.params && page.params.dlf) || 'all';
+  viewResults = results.filter(function(m){ return favsOnly ? true : dlPass(m, dlf); });
+  if (quickQ){
+    var q = quickQ.toLowerCase();
+    viewResults = viewResults.filter(function(m){
+      return (m.title || '').toLowerCase().indexOf(q) !== -1 ||
+        ((m.author || '').toLowerCase().indexOf(q) !== -1);
+    });
+  }
+  if (!viewResults.length){ grid.innerHTML = ''; return; }
+  grid.innerHTML = viewResults.map(function(m, i){ return cardHTML(m, i); }).join('');
+}
+
+function showSkeleton(){
+  var grid = $('grid');
+  var html = '';
+  var n = Math.min(page.per || 40, 12);
+  for (var i = 0; i < n; i++){ html += '<div class="sk sk-card"></div>'; }
+  grid.innerHTML = html;
+  $('empty').classList.add('hidden');
+  $('toolbar').classList.remove('hidden');
+  $('loadMoreWrap').classList.add('hidden');
+  $('resultCount').textContent = '⏳ جارٍ البحث…';
+  $('translateAllBtn').disabled = true;
+}
+
+function showSrcErrors(errs){
+  var box = $('srcErrors');
+  box.innerHTML = '';
+  (errs || []).forEach(function(err){
+    var d = document.createElement('div');
+    d.className = 'src-err' + (err.soft ? ' soft' : '');
+    d.textContent = (err.soft ? 'ℹ️ ' : '❌ ') + err.msg;
+    box.appendChild(d);
+  });
+}
+
+function updateLoadMoreUI(){
+  var more = hasMore();
+  $('loadMoreWrap').classList.toggle('hidden', !more);
+  if (!more) return;
+  var r = (mrMore() ? page.mrTotal - page.mrOffset : 0) + (cfMore() ? page.cfTotal - page.cfOffset : 0);
+  $('moreInfo').textContent = 'تبقّى ~' + fmtNum(Math.max(0, r)) + ' نتيجة — تُحمَّل تلقائيًا عند التمرير للأسفل';
+  $('loadMoreBtn').innerHTML = '⬇ تحميل المزيد';
+  $('loadMoreBtn').disabled = false;
+}
+
+function updateToolbar(){
+  if (favsOnly){
+    $('resultCount').innerHTML = '⭐ المفضلة — <b>' + viewResults.length + '</b> مود محفوظ في متصفحك' +
+      (quickQ ? ' <span class="src-seg">— تصفية «' + esc(quickQ) + '»</span>' : '');
+    $('translateAllBtn').disabled = !viewResults.length;
+    $('loadMoreWrap').classList.add('hidden');
+    return;
+  }
+  var p = page.params || {};
+  var dlfNote = (p.dlf && p.dlf !== 'all' && DL_LABEL[p.dlf]) ? ' <span class="src-seg">— تحميلات: ' + esc(DL_LABEL[p.dlf]) + '</span>' : '';
+  var html;
+  if (p.note){
+    html = p.note.replace('{n}', '<b>' + viewResults.length + '</b>') + dlfNote;
+    if (quickQ) html += ' <span class="src-seg">— تصفية «' + esc(quickQ) + '»: ' + viewResults.length + ' من ' + results.length + '</span>';
+    $('resultCount').innerHTML = html;
+    $('translateAllBtn').disabled = !viewResults.length;
+    $('loadMoreWrap').classList.add('hidden');
+    return;
+  }
+  var total = (page.mrOn && page.mrTotal > 0 ? page.mrTotal : 0) + (page.cfOn && page.cfTotal > 0 ? page.cfTotal : 0);
+  var seg = [];
+  if (page.mrOn && page.mrTotal > 0) seg.push('Modrinth ' + Math.min(page.mrOffset, page.mrTotal) + '/' + fmtNum(page.mrTotal));
+  if (page.cfOn && page.cfTotal > 0) seg.push('CurseForge ' + Math.min(page.cfOffset, page.cfTotal) + '/' + fmtNum(page.cfTotal));
+  if (results.length){
+    html = '🎯 معروض <b>' + viewResults.length + '</b> مود' + (p.q ? ' لـ «' + esc(p.q) + '»' : '');
+    if (total > results.length) html += ' من أصل ~' + fmtNum(total);
+    if (seg.length) html += ' <span class="src-seg">(' + esc(seg.join(' · ')) + ')</span>';
+    if (results.length >= MAX_RESULTS) html += ' — <span class="src-seg">وصلتَ للحد الأقصى للعرض (' + MAX_RESULTS + ')</span>';
+    html += dlfNote;
+    if (quickQ) html += ' <span class="src-seg">— تصفية «' + esc(quickQ) + '»: ' + viewResults.length + ' من ' + results.length + '</span>';
+  } else html = 'لا توجد نتائج';
+  $('resultCount').innerHTML = html;
+  $('translateAllBtn').disabled = !viewResults.length;
+  updateLoadMoreUI();
+}
+
+/* ================== تنفيذ البحث ================== */
+function readParams(){
+  return {
+    q: $('q').value.trim(),
+    sort: $('sort').value,
+    loader: $('loader').value,
+    cat: $('cat') ? $('cat').value : 'all',
+    ver: $('gver').value,
+    src: $('source').value,
+    dlf: $('dlf') ? $('dlf').value : 'all',
+    per: Number($('per').value) || 40
+  };
+}
+
+function doSearch(qOverride, opts){
+  var p = readParams();
+  if (qOverride !== undefined) p.q = qOverride;
+  var seq = ++searchSeq;
+  favsOnly = false;
+  $('favToggle').classList.remove('active');
+  quickQ = '';
+  if ($('quickFilter')) $('quickFilter').value = '';
+  busy = false;
+  if (!opts || !opts.initial){
+    $('trendWrap').classList.add('hidden');
+    $('dotdWrap').classList.add('hidden');
+  }
+  renderActiveFilters();
+  page = {
+    per: p.per, cfPer: Math.min(p.per, 50), params: p,
+    mrOffset: 0, cfOffset: 0, mrTotal: 0, cfTotal: 0,
+    mrOn: false, cfOn: false, cfCatId: null
+  };
+  var wantMR = p.src === 'all' || p.src === 'modrinth';
+  var wantCF = p.src === 'all' || p.src === 'curseforge';
+  page.mrOn = wantMR;
+  showSkeleton();
+  $('srcErrors').innerHTML = '';
+  saveRecent(p.q);
+
+  var mrList = [], cfList = [], errs = [];
+  var catNote = null;
+  var pm = wantMR
+    ? mrSearch(p.q, p.loader, p.sort, p.ver, p.per, 0, p.cat).then(function(res){
+        if (seq !== searchSeq) return;
+        mrList = res.list;
+        page.mrTotal = res.total;
+        page.mrOffset += res.list.length;
+        if (res.list.length < p.per) page.mrTotal = Math.min(page.mrTotal, page.mrOffset);
+      }).catch(function(e){
+        errs.push({ msg: e instanceof UserError ? e.message : 'خطأ Modrinth: ' + (e.message || e) });
+      })
+    : Promise.resolve();
+  var pc = Promise.resolve().then(function(){
+    if (!wantCF) return null;
+    if (!cfKey()){
+      errs.push({ msg: 'أضف مفتاح CurseForge API من «الإعدادات» أعلى الصفحة لعرض موداته', soft: true });
+      return null;
+    }
+    if (p.cat === 'all'){ page.cfOn = true; return null; }
+    return cfCatResolve(p.cat).then(function(id){
+      if (seq !== searchSeq) return null;
+      if (id){ page.cfOn = true; page.cfCatId = id; return null; }
+      catNote = 'ℹ️ تصنيف «' + catLabel(p.cat) + '» غير متوفر في CurseForge — النتائج من Modrinth فقط';
+      return null;
+    }).catch(function(){ return null; });
+  }).then(function(){
+    if (seq !== searchSeq || !page.cfOn) return null;
+    return cfSearch(p.q, p.loader, p.sort, p.ver, page.cfPer, 0, page.cfCatId).then(function(res){
+      if (seq !== searchSeq) return;
+      cfList = res.list;
+      page.cfTotal = res.total;
+      page.cfOffset += res.list.length;
+      if (res.list.length < page.cfPer) page.cfTotal = Math.min(page.cfTotal, page.cfOffset);
+    }).catch(function(e){
+      if (seq === searchSeq) errs.push({ msg: e instanceof UserError ? e.message : 'خطأ CurseForge: ' + (e.message || e), soft: !cfKey() });
+    });
+  });
+
+  Promise.all([pm, pc]).then(function(){
+    if (seq !== searchSeq) return;
+    results = mergeAndClean(mrList, cfList, p.sort);
+    lastResults = results;
+    applyTrCache();
+    if (catNote) errs.push({ msg: catNote, soft: true });
+    renderResults();
+    updateToolbar();
+    showSrcErrors(errs);
+    if (!results.length) $('empty').classList.remove('hidden');
+    else $('empty').classList.add('hidden');
+  });
+}
+
+/* ================== تحميل المزيد ================== */
+function loadMore(){
+  if (busy || favsOnly || !hasMore()) return;
+  busy = true;
+  var seq = searchSeq;
+  var p = page.params;
+  var errs = [], mrL = [], cfL = [];
+  var btn = $('loadMoreBtn');
+  btn.disabled = true;
+  btn.innerHTML = '⏳ <span class="spin"></span> جارٍ تحميل المزيد…';
+
+  var pm = mrMore()
+    ? mrSearch(p.q, p.loader, p.sort, p.ver, page.per, page.mrOffset, p.cat).then(function(res){
+        if (seq !== searchSeq) return;
+        mrL = res.list;
+        page.mrTotal = res.total;
+        page.mrOffset += res.list.length;
+        if (res.list.length < page.per) page.mrTotal = Math.min(page.mrTotal, page.mrOffset);
+      }).catch(function(e){
+        if (seq === searchSeq) errs.push({ msg: 'Modrinth: ' + (e.message || e) });
+      })
+    : Promise.resolve();
+  var pc = cfMore()
+    ? cfSearch(p.q, p.loader, p.sort, p.ver, page.cfPer, page.cfOffset, page.cfCatId).then(function(res){
+        if (seq !== searchSeq) return;
+        cfL = res.list;
+        page.cfTotal = res.total;
+        page.cfOffset += res.list.length;
+        if (res.list.length < page.cfPer) page.cfTotal = Math.min(page.cfTotal, page.cfOffset);
+      }).catch(function(e){
+        if (seq === searchSeq) errs.push({ msg: 'CurseForge: ' + (e.message || e) });
+      })
+    : Promise.resolve();
+
+  Promise.all([pm, pc]).then(function(){
+    if (seq !== searchSeq){ busy = false; return; }
+    if (errs.length) showSrcErrors(errs);
+    var added = mergeAndClean(mrL, cfL, p.sort);
+    if (added.length){
+      results = dedupeKeepBest(results.concat(added));
+      applyTrCache();
+      renderResults();
+    }
+    busy = false;
+    updateToolbar();
+    if (!hasMore() && results.length) toast('تم عرض كل النتائج المتاحة تقريبًا ✅');
+  });
+}
+
+/* ================== فلتر الإصدارات ================== */
+function fillVersionSelect(vers){
+  var sel = $('gver');
+  var cur = sel.value;
+  sel.innerHTML = '<option value="all">كل الإصدارات</option>' + vers.map(function(v){
+    return '<option value="' + esc(v) + '">' + esc(v) + '</option>';
+  }).join('');
+  if (cur && cur !== 'all' && vers.indexOf(cur) !== -1) sel.value = cur;
+  else sel.value = 'all';
+}
+
+function loadVersions(){
+  mrFetchJson(MR_BASE + '/tag/game_version').then(function(r){
+    var list = (r.data || []).filter(function(v){
+      return v && v.version_type === 'release' && v.version.indexOf('-') === -1;
+    });
+    list.sort(function(a, b){ return (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0); });
+    var seen = {}, out = [];
+    list.forEach(function(v){ if (!seen[v.version]){ seen[v.version] = 1; out.push(v.version); } });
+    fillVersionSelect(out.length ? out.slice(0, 30) : FALLBACK_VERSIONS);
+  }).catch(function(){
+    fillVersionSelect(FALLBACK_VERSIONS);
+  });
+}
+var FALLBACK_VERSIONS = ['1.21.11', '1.21.10', '1.21.9', '1.21.8', '1.21.7', '1.21.5', '1.21.4', '1.21.1', '1.21', '1.20.6', '1.20.4', '1.20.2', '1.20.1', '1.19.4', '1.19.2', '1.18.2', '1.16.5', '1.12.2', '1.8.9', '1.7.10'];
+
+/* ================== فاجئني — مود عشوائي مع شرح فكرته ================== */
+function surpriseDescHTML(m){
+  if (m.tr && /[\u0600-\u06FF]/.test(m.tr)){
+    return '<p style="margin:0 0 8px;color:var(--ink)">' + esc(m.tr) + '</p>' +
+      '<p class="hint" style="direction:ltr;text-align:start">Original: ' + esc(m.desc) + '</p>';
+  }
+  return '<p style="margin:0;color:var(--ink)">' + esc(m.desc || 'لا يوجد وصف') + '</p>';
+}
+
+function surpriseHTML(m){
+  var isFav = !!favorites[favKeyOf(m)];
+  var inBk = !!basket[favKeyOf(m)];
+  return '<div class="mm-head">' + iconHtml(m) +
+    '<div><h4>' + esc(m.title) + '</h4><div class="m-sub">' + esc(m.author || '—') + ' · ' +
+    '<span class="src-badge ' + (m.source === 'modrinth' ? 'mr' : 'cf') + '">' + (m.source === 'modrinth' ? 'Modrinth' : 'CurseForge') + '</span>' +
+    ' · ⬇ ' + fmtNum(m.downloads) + (m.follows ? ' · ⭐ ' + fmtNum(m.follows) : '') + '</div></div>' +
+    '<a class="btn btn-ghost btn-sm mm-page" href="' + esc(m.pageUrl) + '" target="_blank" rel="noopener">صفحة المود ↗</a></div>' +
+    '<h4 class="mm-sec">📖 ما فكرة هذا المود؟</h4>' +
+    '<div id="surpriseDesc">' + surpriseDescHTML(m) + '</div>' +
+    '<p class="hint">💡 مود عشوائي — إن لم يعجبك اضغط «فاجئني» مرة أخرى، أو راجع المتطلبات ثم حمّله.</p>' +
+    '<div class="dep-actions" style="margin-top:12px">' +
+    '<button class="btn btn-primary btn-sm" data-sur="fancy" type="button">🖼️ عرض فاخر</button>' +
+    '<button class="btn btn-primary btn-sm" data-sur="deps" type="button">📦 المتطلبات والتحميل</button>' +
+    '<button class="btn btn-ghost btn-sm" data-sur="fav" type="button">' + (isFav ? '⭐ في المفضلة' : '☆ مفضلة') + '</button>' +
+    '<button class="btn btn-ghost btn-sm" data-sur="basket" type="button">' + (inBk ? '✓ في السلة' : '📥 السلة') + '</button>' +
+    '</div>';
+}
+
+function surprise(){
+  var off = Math.floor(Math.random() * 800);
+  toast('🎲 جارٍ اختيار مود مفاجئ…');
+  mrSearch('', 'all', 'downloads', 'all', 8, off).then(function(res){
+    if (!res.list.length){ toast('لم نجد مودًا — أعد المحاولة', 'warn'); return; }
+    var m = res.list[Math.floor(Math.random() * res.list.length)];
+    window.__sur = m;
+    $('mTitle').textContent = '🎲 فاجئني: ' + m.title;
+    $('mBody').innerHTML = surpriseHTML(m);
+    $('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    /* ترجمة الوصف تلقائيًا إن توفر مفتاح Gemini — ليحصل المبتدئ على شرح عربي */
+    if (gemKey() && m.desc && !m.tr){
+      gemCall([{ i: 0, title: m.title, text: m.desc }]).then(function(arr){
+        var ar = null;
+        (arr || []).forEach(function(row){ if (row && row.i === 0 && row.ar) ar = row.ar; });
+        if (ar){
+          m.tr = ar;
+          trCacheSet(cacheKeyOf(m), ar);
+          if ($('surpriseDesc')) $('surpriseDesc').innerHTML = surpriseDescHTML(m);
+        }
+      }).catch(function(){});
+    }
+  }).catch(function(e){
+    toast('تعذر جلب مود مفاجئ: ' + (e.message || e), 'err');
+  });
+}
+
+/* ================== أوضاع الاستكشاف: ترند / خلاط / جواهر ================== */
+function setModeResults(list, note){
+  results = list;
+  lastResults = results;
+  favsOnly = false;
+  $('favToggle').classList.remove('active');
+  quickQ = '';
+  if ($('quickFilter')) $('quickFilter').value = '';
+  page = {
+    per: 40, cfPer: 40,
+    params: { q: '', sort: 'relevance', loader: 'all', cat: 'all', ver: 'all', src: 'all', dlf: 'all', per: 40, note: note },
+    mrOffset: 0, cfOffset: 0, mrTotal: 0, cfTotal: 0, mrOn: false, cfOn: false, cfCatId: null
+  };
+  applyTrCache();
+  renderResults();
+  updateToolbar();
+  showSrcErrors([]);
+  $('trendWrap').classList.add('hidden');
+  $('dotdWrap').classList.add('hidden');
+  $('cat').value = 'all';
+  $('dlf').value = 'all';
+  renderActiveFilters();
+  if (!results.length) $('empty').classList.remove('hidden');
+  else $('empty').classList.add('hidden');
+}
+
+function latestReleaseVer(){
+  var g = $('gver');
+  if (g.options.length > 1) return g.options[1].value;
+  return FALLBACK_VERSIONS[0];
+}
+
+/* 🔥 ترند: الأكثر متابعة على أحدث إصدار للعبة */
+function trendingSearch(){
+  toast('🔥 جارٍ جلب المودات الرائجة…');
+  var ver = latestReleaseVer();
+  mrSearch('', 'all', 'follows', ver, 48, 0).then(function(res){
+    if (!res.list.length){ toast('لم نجد رائجًا — أعد المحاولة', 'warn'); return; }
+    setModeResults(res.list, '🔥 رائج على أحدث إصدار (' + esc(ver) + ') — معروض {n} مود من Modrinth');
+  }).catch(function(e){
+    toast('تعذر جلب الترند: ' + (e.message || e), 'err');
+  });
+}
+
+/* 🔀 خلاط عشوائي: دفعة جديدة من مودات عشوائية بكل ضغطة */
+function shuffleDiscover(){
+  toast('🔀 جارٍ خلط دفعة جديدة…');
+  var rnd = function(){ return Math.floor(Math.random() * 1000); };
+  var reqs = [rnd(), rnd(), rnd()].map(function(off){
+    return mrSearch('', 'all', 'downloads', 'all', 16, off).catch(function(){ return { list: [], total: 0 }; });
+  });
+  Promise.all(reqs).then(function(rs){
+    var all = [];
+    rs.forEach(function(x){ all = all.concat(x.list); });
+    for (var i = all.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = all[i]; all[i] = all[j]; all[j] = t;
+    }
+    var mixed = dedupeKeepBest(all).slice(0, 48);
+    if (!mixed.length){ toast('تعذر جلب الخلاط — تحقق من الإنترنت', 'err'); return; }
+    setModeResults(mixed, '🔀 دفعة عشوائية من كنوز Modrinth — معروض {n} مود · اضغط «خلاط عشوائي» لمزيج جديد');
+  });
+}
+
+/* 💎 جواهر مخفية: مودات نشطة قليلة التحميل */
+function hiddenGems(){
+  toast('💎 جارٍ البحث عن جواهر مخفية…');
+  mrSearch('', 'all', 'updated', 'all', 100, 0).then(function(res){
+    var gems = res.list.filter(function(m){ return m.downloads >= 300 && m.downloads < 50000; });
+    gems.sort(function(a, b){ return b.downloads - a.downloads; });
+    setModeResults(gems.slice(0, 48), '💎 جواهر مخفية — مودات نشطة قليلة التحميل (<50 ألف) — معروض {n} مود');
+    if (!gems.length) toast('لم نجد جواهر هذه المرة — أعد المحاولة', 'warn');
+  }).catch(function(e){
+    toast('تعذر جلب الجواهر: ' + (e.message || e), 'err');
+  });
+}
+
+/* ================== شريط الترند الرئيسي ================== */
+function loadTrend(){
+  var ver = latestReleaseVer();
+  mrSearch('', 'all', 'follows', ver, 16, 0).then(function(res){
+    trendResults = res.list;
+    if (!trendResults.length){ $('trendWrap').classList.add('hidden'); return; }
+    $('trendStrip').innerHTML = trendResults.map(function(m, i){
+      return '<div class="tcard" data-tidx="' + i + '" title="' + esc(m.desc || '') + '">' +
+        '<div class="ticon">' + (m.icon ? '<img src="' + esc(m.icon) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '🧱') + '</div>' +
+        '<div class="tinfo"><b>' + esc(m.title) + '</b>' +
+        '<span>⬇ ' + fmtNum(m.downloads) + ' · ⭐ ' + fmtNum(m.follows || 0) + '</span></div>' +
+        '</div>';
+    }).join('');
+    $('trendWrap').classList.remove('hidden');
+  }).catch(function(){
+    $('trendWrap').classList.add('hidden');
+  });
+}
+
+/* ================== قائمة التصنيفات ================== */
+function loadCats(){
+  mrFetchJson(MR_BASE + '/tag/category').then(function(r){
+    var cats = (r.data || []).filter(function(c){ return c && c.project_type === 'mod' && c.name; });
+    if (!cats.length) throw new Error('empty');
+    cats.sort(function(a, b){
+      var ia = CAT_ORDER.indexOf(a.name), ib = CAT_ORDER.indexOf(b.name);
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+    $('cat').innerHTML = '<option value="all">كل التصنيفات</option>' + cats.map(function(c){
+      return '<option value="' + esc(c.name) + '">' + esc(CAT_AR[c.name] || c.name) + '</option>';
+    }).join('');
+  }).catch(function(){
+    $('cat').innerHTML = '<option value="all">كل التصنيفات</option>' + CAT_ORDER.map(function(c){
+      return '<option value="' + c + '">' + esc(CAT_AR[c] || c) + '</option>';
+    }).join('');
+  });
+}
+
+/* ================== مود اليوم ================== */
+function loadDotd(){
+  var d = new Date();
+  var s = String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate());
+  var h = 0;
+  for (var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; }
+  h = Math.abs(h >>> 0);
+  mrSearch('', 'all', 'downloads', 'all', 10, h % 700).then(function(res){
+    if (!res.list.length) return;
+    dotdMod = res.list[h % res.list.length];
+    var tr = trCacheGet(cacheKeyOf(dotdMod));
+    if (tr) dotdMod.tr = tr;
+    $('dotdBox').innerHTML = dotdHTML(dotdMod);
+    $('dotdWrap').classList.remove('hidden');
+  }).catch(function(){});
+}
+
+function dotdHTML(m){
+  var inBk = !!basket[favKeyOf(m)];
+  return '<div class="dotd-card">' +
+    '<div class="dotd-icon">' + (m.icon ? '<img src="' + esc(m.icon) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '⭐') + '</div>' +
+    '<div class="dotd-main"><b>' + esc(m.title) + '</b>' +
+    '<span class="m-sub">' + esc(m.author || '—') + ' · ⬇ ' + fmtNum(m.downloads) + (m.follows ? ' · ⭐ ' + fmtNum(m.follows) : '') + '</span>' +
+    '<p>' + esc(m.tr || m.desc || 'بدون وصف') + '</p></div>' +
+    '<div class="dotd-actions">' +
+    '<button class="btn btn-primary btn-sm" data-dotd="fancy" type="button" title="صور المود ولقطاته + الشرح الكامل مترجمًا">🖼️ عرض فاخر</button>' +
+    '<button class="btn btn-ghost btn-sm" data-dotd="deps" type="button">📦 المتطلبات</button>' +
+    '<button class="btn btn-ghost btn-sm" data-dotd="basket" type="button">' + (inBk ? '✓ في السلة' : '📥 السلة') + '</button>' +
+    '<a class="btn btn-ghost btn-sm" href="' + esc(m.pageUrl) + '" target="_blank" rel="noopener">↗</a>' +
+    '</div></div>';
+}
+
+/* ================== البقات الجاهزة ================== */
+function loadPack(key){
+  var pk = PACKS[key];
+  if (!pk) return;
+  toast('🎒 جارٍ تجهيز ' + pk.name + '…');
+  var reqs = pk.slugs.map(function(s){
+    return mrFetchJson(MR_BASE + '/project/' + encodeURIComponent(s)).then(function(r){
+      return r.ok ? normMR(r.data) : null;
+    }).catch(function(){ return null; });
+  });
+  Promise.all(reqs).then(function(list){
+    var added = 0, exists = 0, failed = 0;
+    list.forEach(function(m){
+      if (!m){ failed++; return; }
+      var k = favKeyOf(m);
+      if (basket[k]){ exists++; return; }
+      basket[k] = {
+        source: m.source, id: m.id, slug: m.slug, title: m.title, author: m.author,
+        desc: m.desc, icon: m.icon, downloads: m.downloads, updated: m.updated,
+        loaders: m.loaders, pageUrl: m.pageUrl, tr: m.tr || null, at: Date.now()
+      };
+      added++;
+    });
+    saveBasket();
+    updateBasketCount();
+    if (added){
+      toast('🎒 ' + pk.name + ': أُضيف ' + added + ' مود للسلة' + (exists ? ' (' + exists + ' موجودة)' : '') + (failed ? ' — تعذر إضافة ' + failed : ''), 'ok');
+      renderBasketModal();
+    } else if (exists){
+      toast('كل مودات ' + pk.name + ' موجودة في سلتك ✅');
+      renderBasketModal();
+    } else {
+      toast('تعذر تجهيز البقة — تحقق من الإنترنت', 'err');
+    }
+  });
+}
+
+/* ================== البحث التلقائي أثناء الكتابة ================== */
+function onQLive(){
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(function(){
+    var v = $('q').value.trim();
+    if (v.length === 0 || v.length >= 2) doSearch();
+  }, 550);
+}
+
+/* ================== ترجمة Gemini ================== */
+function parseJsonLoose(text){
+  try { return JSON.parse(text); } catch (e) {}
+  var a = text.indexOf('['), b = text.lastIndexOf(']');
+  if (a !== -1 && b > a){
+    try { return JSON.parse(text.slice(a, b + 1)); } catch (e2) {}
+  }
+  throw new UserError('تعذر قراءة رد Gemini — أعد المحاولة');
+}
+
+function gemCall(items){
+  var key = gemKey();
+  if (!key) return Promise.reject(new UserError('ضع مفتاح Gemini في الإعدادات أولًا'));
+  var model = $('gemModel').value || 'gemini-2.5-flash';
+  var prompt = 'أنت مترجم عربي محترف متخصص في وصف مودات ماين كرافت. ترجم حقل "text" لكل عنصر إلى العربية الفصحى المبسطة المناسبة للاعبين، مع الإبقاء على أسماء المودات والعناصر والمصطلحات التقنية بالإنجليزية كما هي. أعد JSON فقط: مصفوفة كائنات [{"i": رقم العنصر, "ar": "الترجمة"}] بنفس ترتيب وأعداد العناصر دون أي شرح إضافي.\n\n' + JSON.stringify(items);
+  var url = GEM_BASE + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+  return fetchT(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+    })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      if (!r.ok){
+        var m = (d && d.error && d.error.message) || ('HTTP ' + r.status);
+        throw new UserError('Gemini (' + r.status + '): ' + m);
+      }
+      var parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
+      var text = parts.map(function(p){ return p.text || ''; }).join('');
+      if (!text) throw new UserError('رد فارغ من Gemini — ربما الموديل غير متاح للمفتاح، جرّب موديلًا آخر من الإعدادات');
+      return parseJsonLoose(text);
+    });
+  });
+}
+
+function applyTranslation(m, ar){
+  if (ar){ m.tr = ar; trCacheSet(cacheKeyOf(m), ar); return true; }
+  return false;
+}
+
+function translateOneUI(m, btn){
+  var old = btn.textContent;
+  btn.disabled = true;
+  btn.innerHTML = '⏳ <span class="spin"></span>';
+  function done(){
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+  /* مع مفتاح Gemini نستخدمه، وبدونه ترجمة فورية مجانية — كلاهما يحفظ في الذاكرة */
+  var req = gemKey()
+    ? gemCall([{ i: 0, title: m.title, text: m.desc }]).then(function(arr){
+        var ar = null;
+        (arr || []).forEach(function(row){ if (row && row.i === 0 && row.ar) ar = row.ar; });
+        return ar;
+      })
+    : gtxTranslate(m.desc);
+  req.then(function(ar){
+    if (applyTranslation(m, ar)) toast('✨ تمت ترجمة «' + m.title + '»' + (gemKey() ? '' : ' (ترجمة فورية مجانية)'), 'ok');
+    else toast('لم تصل ترجمة صالحة — أعد المحاولة', 'warn');
+    renderResults();
+    done();
+  }).catch(function(e){
+    toast('فشل الترجمة: ' + (e.message || e) + (gemKey() ? '' : ' — يمكنك إضافة مفتاح Gemini من الإعدادات لدقة أعلى'), 'err');
+    done();
+  });
+}
+
+function updateProgress(done, total){
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $('trBar').style.width = pct + '%';
+  $('trText').textContent = '✨ جارٍ الترجمة… ' + done + ' / ' + total + ' (' + pct + '%)';
+}
+
+function translateAll(){
+  if (trBusy){ trCancel = true; return; }
+  if (!results.length){ toast('لا توجد نتائج — ابحث أولًا', 'warn'); return; }
+  /* بدون مفتاح Gemini: ترجمة فورية مجانية لكل المودات المعروضة */
+  if (!gemKey()){
+    if (!viewResults.length){ toast('لا توجد نتائج — ابحث أولًا', 'warn'); return; }
+    return translateAllFree();
+  }
+  results.forEach(function(m){
+    if (m.desc && !m.tr){
+      var c = trCacheGet(cacheKeyOf(m));
+      if (c) m.tr = c;
+    }
+  });
+  renderResults();
+  var pending = results.filter(function(m){ return m.desc && !m.tr; });
+  var total = pending.length;
+  if (!total){ toast('كل المودات مترجمة مسبقًا ✅ (محفوظة في ذاكرة المتصفح)', 'ok'); return; }
+
+  trBusy = true;
+  trCancel = false;
+  var btn = $('translateAllBtn');
+  btn.textContent = '⏸ إيقاف الترجمة';
+  $('trProgress').classList.remove('hidden');
+  updateProgress(0, total);
+  var done = 0, failed = 0, retries = 0;
+  var lastErr = null;
+
+  function step(){
+    if (trCancel || !pending.length) return Promise.resolve();
+    var chunk = pending.splice(0, 4);
+    return gemCall(chunk.map(function(m, i){ return { i: i, title: m.title, text: m.desc }; })).then(function(arr){
+      chunk.forEach(function(m, i){
+        var ar = null;
+        (arr || []).forEach(function(row){ if (row && row.i === i && row.ar) ar = row.ar; });
+        if (applyTranslation(m, ar)) done++;
+        else { failed++; done++; }
+      });
+      renderResults();
+      updateProgress(done, total);
+      return new Promise(function(res){ setTimeout(res, 300); }).then(step);
+    }).catch(function(e){
+      lastErr = e;
+      var msg = String(e.message || e);
+      if ((msg.indexOf('429') !== -1 || msg.indexOf('RESOURCE_EXHAUSTED') !== -1) && retries < 2){
+        retries++;
+        toast('تجاوز حد الطلبات — إعادة محاولة بعد 3 ثوان… (' + retries + ')', 'warn');
+        return new Promise(function(res){ setTimeout(res, 3000); }).then(function(){
+          pending = chunk.concat(pending);
+          return step();
+        });
+      }
+      failed += chunk.length;
+      done += chunk.length;
+      updateProgress(done, total);
+      trCancel = true;
+      return Promise.resolve();
+    });
+  }
+
+  step().then(function(){
+    trBusy = false;
+    btn.textContent = '🌐 ترجمة جميع المودات';
+    $('trProgress').classList.add('hidden');
+    if (failed && lastErr) toast('فشل جزء من الترجمة: ' + (lastErr.message || lastErr), 'err');
+    else if (failed) toast('انتهت الترجمة مع أخطاء (' + failed + ')', 'warn');
+    else if (trCancel) toast('أُوقفت الترجمة بناءً على طلبك', 'warn');
+    else toast('🎉 تمت ترجمة جميع المودات (' + total + ')', 'ok');
+  });
+}
+
+/* ترجمة فورية مجانية لكل المودات المعروضة — بدون أي مفتاح، وحدة وحدة مع شريط تقدم */
+function translateAllFree(){
+  var pending = viewResults.filter(function(m){ return m.desc && !m.tr; });
+  var total = pending.length;
+  if (!total){ toast('كل المودات المعروضة مترجمة مسبقًا ✅', 'ok'); return; }
+  trBusy = true;
+  trCancel = false;
+  var btn = $('translateAllBtn');
+  btn.textContent = '⏸ إيقاف الترجمة';
+  $('trProgress').classList.remove('hidden');
+  updateProgress(0, total);
+  var done = 0, failed = 0, lastErr = null;
+  (function stepFree(){
+    if (trCancel || !pending.length){
+      trBusy = false;
+      btn.textContent = '🌐 ترجمة جميع المودات';
+      $('trProgress').classList.add('hidden');
+      renderResults();
+      if (failed && lastErr) toast('فشل جزء من الترجمة الفورية: ' + (lastErr.message || lastErr), 'err');
+      else if (failed) toast('انتهت الترجمة الفورية مع أخطاء (' + failed + ')', 'warn');
+      else if (trCancel) toast('أُوقفت الترجمة بناءً على طلبك', 'warn');
+      else toast('🎉 تمت ترجمة ' + total + ' مودًا — ترجمة فورية مجانية (لدقة أعلى أضف مفتاح Gemini)', 'ok');
+      return;
+    }
+    var m = pending.shift();
+    gtxTranslate(m.desc).then(function(ar){
+      if (applyTranslation(m, ar)) done++; else { failed++; done++; }
+    }).catch(function(e){
+      failed++; done++; lastErr = e;
+    }).then(function(){
+      if (done % 5 === 0 || !pending.length) renderResults();
+      updateProgress(done, total);
+      setTimeout(stepFree, 150);
+    });
+  })();
+}
+
+/* ================== نافذة المتطلبات والتحميل ================== */
+function mrDetails(m){
+  var pProj = mrFetchJson(MR_BASE + '/project/' + encodeURIComponent(m.slug)).catch(function(){ return { ok: false, data: null }; });
+  var pVer = mrFetchJson(MR_BASE + '/project/' + encodeURIComponent(m.slug) + '/version');
+  return Promise.all([pProj, pVer]).then(function(rs){
+    var r = rs[1];
+    if (!r.ok) throw new UserError('Modrinth (' + r.status + '): تعذر جلب الإصدارات');
+    var gallery = (rs[0] && rs[0].data && rs[0].data.gallery) || [];
+    var versions = (r.data || []).slice(0, 10);
+    var reqIds = [], optIds = [];
+    versions.slice(0, 5).forEach(function(v){
+      (v.dependencies || []).forEach(function(dep){
+        if (!dep.project_id) return;
+        if (dep.dependency_type === 'required' && reqIds.indexOf(dep.project_id) === -1) reqIds.push(dep.project_id);
+        if (dep.dependency_type === 'optional' && optIds.indexOf(dep.project_id) === -1) optIds.push(dep.project_id);
+      });
+    });
+    var ids = reqIds.concat(optIds);
+    var resolve = ids.length
+      ? mrFetchJson(MR_BASE + '/projects?ids=' + encodeURIComponent(JSON.stringify(ids)))
+      : Promise.resolve({ ok: true, data: [] });
+    return resolve.then(function(pr){
+      var byId = {};
+      (pr.data || []).forEach(function(p){ byId[p.id] = p; });
+      function toDep(id, req){
+        var p = byId[id];
+        return {
+          title: p ? p.title : ('مود ' + id),
+          author: p ? p.author : '',
+          icon: p ? p.icon_url : '',
+          pageUrl: p ? ('https://modrinth.com/mod/' + p.slug) : ('https://modrinth.com/project/' + id),
+          required: req
+        };
+      }
+      return {
+        required: reqIds.map(function(id){ return toDep(id, true); }),
+        optional: optIds.map(function(id){ return toDep(id, false); }),
+        gallery: gallery,
+        files: versions.map(function(v){
+          var fl = (v.files || []);
+          var f = fl.filter(function(x){ return x.primary; })[0] || fl[0] || {};
+          return { name: v.version_number, gv: v.game_versions || [], loaders: v.loaders || [], size: f.size || 0, date: v.date_published, url: f.url || null };
+        })
+      };
+    });
+  });
+}
+
+function cfDetails(m){
+  return cfFetch('/v1/mods/' + m.id + '/files').then(function(r){
+    if (!r.ok) throw new UserError('CurseForge (' + r.status + '): تعذر جلب الملفات — تحقق من المفتاح');
+    var files = ((r.data && r.data.data) || []).slice(0, 10);
+    var reqIds = [], optIds = [];
+    files.slice(0, 8).forEach(function(f){
+      (f.dependencies || []).forEach(function(dep){
+        if (dep.relationType === 3 && reqIds.indexOf(dep.modId) === -1) reqIds.push(dep.modId);
+        if ((dep.relationType === 2 || dep.relationType === 4) && optIds.indexOf(dep.modId) === -1) optIds.push(dep.modId);
+      });
+    });
+    var ids = reqIds.concat(optIds);
+    var resolve = ids.length
+      ? cfFetch('/v1/mods', { method: 'POST', body: { modIds: ids } })
+      : Promise.resolve({ ok: true, data: { data: [] } });
+    return resolve.then(function(pr){
+      var byId = {};
+      ((pr.data && pr.data.data) || []).forEach(function(p){ byId[p.id] = p; });
+      function toDep(id, req){
+        var p = byId[id];
+        return {
+          title: p ? p.name : ('مود #' + id),
+          author: (p && p.authors && p.authors[0] && p.authors[0].name) || '',
+          icon: (p && p.logo && (p.logo.thumbnailUrl || p.logo.url)) || '',
+          pageUrl: p ? ('https://www.curseforge.com/minecraft/mc-mods/' + p.slug) : '',
+          required: req
+        };
+      }
+      return {
+        required: reqIds.map(function(id){ return toDep(id, true); }),
+        optional: optIds.map(function(id){ return toDep(id, false); }),
+        files: files.map(function(f){
+          return {
+            name: f.displayName || f.fileName,
+            gv: f.gameVersions || [], loaders: [],
+            size: f.fileLength || 0, date: f.fileDate,
+            url: f.downloadUrl || null, pageUrl: m.pageUrl
+          };
+        })
+      };
+    });
+  });
+}
+
+function depRow(x){
+  return '<div class="dep-row">' +
+    (x.icon
+      ? '<div class="dep-icon"><img src="' + esc(x.icon) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"></div>'
+      : '<div class="dep-icon">🧩</div>') +
+    '<div class="dep-info"><b>' + esc(x.title) + '</b>' +
+      (x.author ? '<span class="m-sub">' + esc(x.author) + '</span>' : '') + '</div>' +
+    '<span class="' + (x.required ? 'req-tag' : 'opt-tag') + '">' + (x.required ? 'مطلوب' : 'اختياري') + '</span>' +
+    '<div class="dep-actions">' +
+      '<button class="btn btn-ghost btn-sm" data-search="' + esc(x.title) + '" type="button" title="ابحث عنه في المتجر">🔎 اعرضه</button>' +
+      (x.pageUrl ? '<a class="btn btn-ghost btn-sm" href="' + esc(x.pageUrl) + '" target="_blank" rel="noopener" title="صفحة المود">↗</a>' : '') +
+    '</div></div>';
+}
+
+function fileRow(m, f){
+  var gv = (f.gv || []).slice(0, 3).join('، ');
+  var ld = (f.loaders || []).join('، ');
+  var meta = [ld, gv, fmtSize(f.size), fmtDate(f.date)].filter(Boolean).join(' — ');
+  var action = f.url
+    ? '<a class="btn btn-primary btn-sm" href="' + esc(f.url) + '" target="_blank" rel="noopener">⬇ تحميل</a>'
+    : '<a class="btn btn-ghost btn-sm" href="' + esc(f.pageUrl || m.pageUrl) + '" target="_blank" rel="noopener">↗ من صفحة المود</a>';
+  var compat = '';
+  var selVer = $('gver') ? $('gver').value : 'all';
+  if (selVer && selVer !== 'all' && f.gv && f.gv.length){
+    var okv = f.gv.indexOf(selVer) !== -1;
+    compat = '<br><span class="' + (okv ? 'ver-ok' : 'ver-no') + '">' + (okv ? '✓ متوافق مع إصدار ' : '✗ لا يدعم إصدار ') + esc(selVer) + '</span>';
+  }
+  return '<div class="file-row">' +
+    '<div class="f-main"><b>' + esc(f.name) + '</b>' +
+    (meta ? '<span class="f-meta">' + esc(meta) + '</span>' : '') +
+    compat +
+    (f.url ? '' : '<span class="f-note"> التحميل المباشر معطّل من الناشر — افتح صفحة المود</span>') +
+    '</div>' + action + '</div>';
+}
+
+function modalHTML(m, d){
+  var h = '<div class="mm-head">' + iconHtml(m) +
+    '<div><h4>' + esc(m.title) + '</h4><div class="m-sub">' + esc(m.author || '—') + ' · ⬇ ' + fmtNum(m.downloads) + ' تحميل</div></div>' +
+    '<span class="row" style="display:flex;gap:8px;margin-inline-start:auto;flex-wrap:wrap">' +
+      '<button class="btn btn-primary btn-sm" data-mact="fancy" type="button" title="صور المود ولقطاته + الشرح الكامل مترجمًا للعربية">🖼️ عرض فاخر</button>' +
+      '<a class="btn btn-ghost btn-sm mm-page" href="' + esc(m.pageUrl) + '" target="_blank" rel="noopener">صفحة المود ↗</a>' +
+    '</span></div>';
+  if (d.gallery && d.gallery.length){
+    h += '<h4 class="mm-sec">🖼️ لقطات من المود</h4><div class="gal-strip">' +
+      d.gallery.slice(0, 6).map(function(g){
+        return '<a href="' + esc(g.url) + '" target="_blank" rel="noopener"><img src="' + esc(g.url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></a>';
+      }).join('') + '</div>';
+  }
+  h += '<h4 class="mm-sec">📦 المودات المطلوبة قبل تحميل هذا المود</h4>';
+  h += d.required.length ? d.required.map(function(x){ return depRow(x); }).join('') : '<p class="mm-none">✅ لا توجد متطلبات — يعمل المود بمفرده</p>';
+  if (d.optional.length){
+    h += '<h4 class="mm-sec">⭐ متطلبات اختيارية</h4>' + d.optional.map(function(x){ return depRow(x); }).join('');
+  }
+  h += '<h4 class="mm-sec">⬇ ملفات التحميل (الأحدث أولًا)</h4>';
+  h += (d.files || []).slice(0, 8).map(function(f){ return fileRow(m, f); }).join('') || '<p class="mm-none">لا توجد ملفات معروضة</p>';
+  return h;
+}
+
+function openMod(m){
+  window.__curMod = m;
+  $('mTitle').textContent = '📦 ' + m.title;
+  $('mBody').innerHTML = '<div class="modal-loading">⏳ جارٍ جلب المتطلبات وملفات التحميل…</div>';
+  $('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  var p = (m.source === 'modrinth') ? mrDetails(m) : cfDetails(m);
+  p.then(function(d){
+    $('mBody').innerHTML = modalHTML(m, d);
+  }).catch(function(e){
+    $('mBody').innerHTML = '<div class="m-err">❌ ' + esc(e.message || e) + '</div>';
+  });
+}
+
+function closeModal(){
+  $('modal').classList.remove('open');
+  document.body.style.overflow = '';
+  fancy = null;
+  if (lbOpen) closeLb();
+}
+
+/* ================== العرض الفاخر (Fancy): صور المود + شرح كامل مترجم ================== */
+var fancy = null;
+var lbOpen = false;
+
+function fancyImagesMR(proj){
+  var gal = (proj && proj.gallery) || [];
+  return gal.map(function(g){
+    return { thumb: g.url || g.raw_url || '', full: g.raw_url || g.url || '', title: g.title || '', desc: g.description || '' };
+  }).filter(function(x){ return x.full; });
+}
+
+function fancyImagesCF(mod){
+  var ss = (mod && mod.screenshots) || [];
+  return ss.map(function(s){
+    return { thumb: s.thumbnailUrl || s.imageUrl || '', full: s.imageUrl || s.thumbnailUrl || '', title: s.title || '', desc: s.description || '' };
+  }).filter(function(x){ return x.full; });
+}
+
+function mrFancy(m){
+  return mrFetchJson(MR_BASE + '/project/' + encodeURIComponent(m.slug)).then(function(r){
+    if (!r.ok) throw new UserError('Modrinth (' + r.status + '): تعذر جلب تفاصيل المشروع');
+    var p = r.data || {};
+    var gv = (p.game_versions || []).slice().reverse();
+    return {
+      images: fancyImagesMR(p),
+      body: p.body || '',
+      versions: gv.slice(0, 6),
+      versionsCount: gv.length,
+      license: (p.license && p.license.id) || '',
+      clientSide: p.client_side || '', serverSide: p.server_side || '',
+      issues: p.issues_url || '', sourceUrl: p.source_url || ''
+    };
+  });
+}
+
+function cfFancy(m){
+  return cfFetch('/v1/mods/' + m.id).then(function(r){
+    if (!r.ok) throw new UserError('CurseForge (' + r.status + '): تعذر جلب تفاصيل المود — تحقق من صلاحية المفتاح');
+    var p = (r.data && r.data.data) || {};
+    var gv = [];
+    ((p.latestFilesIndexes) || []).forEach(function(f){
+      (f.gameVersions || []).forEach(function(v){ if (gv.indexOf(v) === -1) gv.push(v); });
+    });
+    return {
+      images: fancyImagesCF(p),
+      body: htmlToText(p.description || ''),
+      versions: gv.slice(0, 6),
+      versionsCount: gv.length,
+      license: '', clientSide: '', serverSide: '',
+      issues: '', sourceUrl: ''
+    };
+  });
+}
+
+function openFancy(m){
+  fancy = { m: m, d: null, images: [], lang: 'ar', trBusy: false, trVia: '', trError: '', imgIdx: 0, loading: true, error: '' };
+  window.__curMod = m;
+  $('mTitle').textContent = '✨ العرض الفاخر — ' + m.title;
+  $('mBody').innerHTML = '<div class="modal-loading">⏳ جارٍ جلب صور المود ولقطاته وشرحه الكامل…</div>';
+  $('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  var p = (m.source === 'modrinth') ? mrFancy(m) : cfFancy(m);
+  p.then(function(d){
+    fancy.d = d;
+    fancy.images = d.images;
+    fancy.loading = false;
+    fancyRender();
+    fancyEnsureTr();
+  }).catch(function(e){
+    fancy.loading = false;
+    fancy.error = (e.message || e);
+    fancyRender();
+  });
+}
+
+/* ترجمة الشرح الكامل: من الذاكرة إن وجدت، وإلا Gemini/فورية — تعمل تلقائيًا عند الفتح */
+function fancyEnsureTr(){
+  if (!fancy || !fancy.d) return;
+  var body = fancy.d.body || '';
+  if (!body.trim()){ fancy.lang = 'en'; fancyRender(); return; }
+  if (/[\u0600-\u06FF]/.test(body)){ fancy.d.ar = body; fancy.trVia = 'النص عربي أصلًا'; fancy.lang = 'ar'; fancyRender(); return; }
+  var c = trFullGet(fancyTrKey());
+  if (c && c.ar){ fancy.d.ar = c.ar; fancy.trVia = c.via || 'فوريًا'; fancy.lang = 'ar'; fancyRender(); return; }
+  if (fancy.trBusy) return;
+  fancy.trBusy = true;
+  fancyRender();
+  translateTextSmart(mdStrip(body).slice(0, 18000), fancy.m.title).then(function(res){
+    if (!fancy || !fancy.d) return;
+    fancy.d.ar = res.ar;
+    fancy.trVia = res.via;
+    trFullSet(fancyTrKey(), { ar: res.ar, via: res.via });
+  }).catch(function(e){
+    if (!fancy) return;
+    fancy.trError = (e.message || e);
+  }).then(function(){
+    if (!fancy) return;
+    fancy.trBusy = false;
+    fancyRender();
+  });
+}
+
+function fancyTrKey(){ return trFullKey(fancy.m); }
+
+function fancyLangBtns(){
+  return '<span class="sec-tools">' +
+    '<button class="lang-btn' + (fancy.lang === 'ar' ? ' on' : '') + '" data-fact="lang-ar" type="button">🌐 العربية</button>' +
+    '<button class="lang-btn' + (fancy.lang === 'en' ? ' on' : '') + '" data-fact="lang-en" type="button">EN الأصل</button>' +
+    '</span>';
+}
+
+function fBox(label, value){
+  return '<div class="i-box"><span>' + esc(label) + '</span><b>' + esc(value || '—') + '</b></div>';
+}
+
+function fancyRender(){
+  if (!fancy) return;
+  var m = fancy.m, d = fancy.d;
+  var srcCls = m.source === 'modrinth' ? 'mr' : 'cf';
+  var srcName = m.source === 'modrinth' ? 'Modrinth' : 'CurseForge';
+  var h = '<div class="fancy-head">' +
+    '<div class="fancy-ic">' + (m.icon ? '<img src="' + esc(m.icon) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '🧱') + '</div>' +
+    '<div class="fancy-tt"><h4>' + esc(m.title) + '</h4>' +
+      '<div class="fancy-sub">' + esc(m.author || '—') + ' · <span class="src-badge ' + srcCls + '">' + srcName + '</span>' +
+      (m.alsoOn ? ' <span class="also-chip">+ ' + esc(m.alsoOn) + '</span>' : '') +
+      ((m.loaders && m.loaders.length) ? '<span class="m-loaders">' + m.loaders.map(function(l){ return '<span class="loader-chip">' + esc(l) + '</span>'; }).join('') + '</span>' : '') +
+      '</div>' +
+      '<div class="fancy-stats"><span>⬇ ' + fmtNum(m.downloads) + ' تحميل</span>' +
+      (m.follows ? '<span>⭐ ' + fmtNum(m.follows) + ' متابِع</span>' : '') +
+      '<span>📅 آخر تحديث ' + fmtDate(m.updated) + '</span>' +
+      '</div></div></div>';
+  h += '<div class="fancy-acts">' +
+      '<button class="btn btn-primary btn-sm" data-fact="deps" type="button">📦 المتطلبات والتحميل</button>' +
+      '<button class="btn btn-ghost btn-sm" data-fact="fav" type="button">' + (favorites[favKeyOf(m)] ? '⭐ في المفضلة' : '☆ مفضلة') + '</button>' +
+      '<button class="btn btn-ghost btn-sm" data-fact="basket" type="button">' + (basket[favKeyOf(m)] ? '✓ في السلة' : '📥 السلة') + '</button>' +
+      '<a class="btn btn-ghost btn-sm" href="' + esc(m.pageUrl) + '" target="_blank" rel="noopener">↗ صفحة المود</a>' +
+    '</div>';
+
+  if (fancy.loading){
+    $('mBody').innerHTML = h + '<div class="modal-loading">⏳ جارٍ جلب الصور والشرح الكامل…</div>';
+    return;
+  }
+  if (fancy.error){
+    $('mBody').innerHTML = h + '<div class="m-err">❌ ' + esc(fancy.error) + '</div>' +
+      '<p class="mm-none">💡 إن كان المود من CurseForge فغالبًا ينقص مفتاح API أو الوسيط — راجع «الإعدادات». يمكنك أيضًا استخدام «📦 المتطلبات والتحميل» أو فتح صفحة المود.</p>';
+    return;
+  }
+
+  /* ==== الصور ==== */
+  h += '<h4 class="f-sec">🖼️ صور ولقطات المود<span class="sec-tools"><span class="src-seg">' + fancy.images.length + ' صورة — اضغط أي صورة لتكبيرها</span></span></h4>';
+  if (fancy.images.length){
+    var mi = fancy.images[Math.min(fancy.imgIdx, fancy.images.length - 1)];
+    h += '<div class="fgal-main"><img data-fact="zoom" src="' + esc(mi.full) + '" alt="لقطة من المود" referrerpolicy="no-referrer" onerror="this.style.opacity=.25"></div>';
+    if (fancy.images.length > 1){
+      h += '<div class="gal-strip" style="margin-top:8px">';
+      fancy.images.forEach(function(g, i){
+        h += '<img data-fact="img" data-i="' + i + '" src="' + esc(g.thumb || g.full) + '" alt="" loading="lazy" referrerpolicy="no-referrer" title="صورة ' + (i + 1) + '" style="cursor:pointer;' + (i === fancy.imgIdx ? 'outline:2px solid var(--brand);outline-offset:1px;border-radius:10px;' : 'border-radius:10px;') + '" onerror="this.style.display=\'none\'">';
+      });
+      h += '</div>';
+    }
+    if (mi.title || mi.desc) h += '<p class="mm-none" style="margin-top:8px">' + esc(mi.title || '') + (mi.desc ? (mi.title ? ' — ' : '') + esc(mi.desc) : '') + '</p>';
+  } else {
+    h += '<p class="g-none">📷 لا توجد لقطات مضافة لهذا المود على ' + srcName + ' — افتح صفحة المود لمشاهدة المزيد.</p>';
+  }
+
+  /* ==== الشرح الكامل ==== */
+  h += '<h4 class="f-sec">📄 شرح المود الكامل' + fancyLangBtns() + '</h4>';
+  if (!d.body || !d.body.trim()){
+    h += '<p class="g-none">لا يوجد شرح مكتوب لهذا المود على المصدر.</p>';
+  } else {
+    var isAr = fancy.lang === 'ar' && d.ar;
+    h += '<div class="fmd ' + (isAr ? 'ar' : 'en') + '" dir="auto">' + (isAr ? esc(d.ar).replace(/\n/g, '<br>') : mdLite(d.body)) + '</div>';
+    h += '<div class="f-trloading">';
+    if (fancy.lang === 'ar'){
+      if (d.ar) h += '<span class="tr-note">✨ مترجم ' + esc(fancy.trVia || 'آليًا') + ' — محفوظ في متصفحك</span>';
+      else if (fancy.trBusy) h += '<span class="spin"></span> ⏳ جارٍ الترجمة إلى العربية… سيُستبدل النص تلقائيًا عند وصولها';
+      else if (fancy.trError) h += '<button class="btn btn-ghost btn-sm" data-fact="retr" type="button">⚠️ فشلت الترجمة (' + esc(fancy.trError) + ') — أعد المحاولة</button>';
+    } else {
+      h += '<span class="src-seg">النص الأصلي — ' + fmtNum(d.body.length) + ' حرفًا</span>';
+    }
+    h += '</div>';
+  }
+
+  /* ==== معلومات سريعة ==== */
+  h += '<h4 class="f-sec">ℹ️ معلومات سريعة</h4>';
+  h += '<div class="f-info">';
+  var gvTxt = (d.versions && d.versions.length) ? d.versions.join('، ') + (d.versionsCount > d.versions.length ? ' …' : '') : '';
+  h += fBox('إصدارات اللعبة الأخيرة', gvTxt);
+  if (d.versionsCount) h += fBox('عدد الإصدارات المدعومة', d.versionsCount + ' إصدارًا');
+  if (m.source === 'modrinth'){
+    h += fBox('جانب العميل (Client)', d.clientSide === 'required' ? 'مطلوب ✓' : d.clientSide === 'optional' ? 'اختياري' : d.clientSide === 'unsupported' ? 'غير مدعوم ✗' : '');
+    h += fBox('جانب السيرفر (Server)', d.serverSide === 'required' ? 'مطلوب ✓' : d.serverSide === 'optional' ? 'اختياري' : d.serverSide === 'unsupported' ? 'غير مدعوم ✗' : '');
+    if (d.license) h += fBox('الرخصة', d.license);
+  } else {
+    h += fBox('المصدر', 'CurseForge — تحقّق من التوافق في صفحة المود');
+  }
+  h += '</div>';
+  if (d.issues || d.sourceUrl){
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">';
+    if (d.sourceUrl) h += '<a class="btn btn-ghost btn-sm" href="' + esc(d.sourceUrl) + '" target="_blank" rel="noopener">⌨️ الكود المصدري</a>';
+    if (d.issues) h += '<a class="btn btn-ghost btn-sm" href="' + esc(d.issues) + '" target="_blank" rel="noopener">🐞 الإبلاغ عن مشكلة</a>';
+    h += '</div>';
+  }
+
+  $('mBody').innerHTML = h;
+}
+
+/* ==== عدّاس الصور ==== */
+function openLb(i){
+  if (!fancy || !fancy.images.length) return;
+  var n = fancy.images.length;
+  fancy.imgIdx = ((i % n) + n) % n;
+  var g = fancy.images[fancy.imgIdx];
+  $('lbImg').src = g.full;
+  $('lbCount').textContent = '🖼️ ' + (fancy.imgIdx + 1) + ' / ' + n;
+  $('lbCap').textContent = g.title || g.desc || '';
+  lbOpen = true;
+  $('lightbox').classList.add('open');
+}
+function closeLb(){
+  lbOpen = false;
+  $('lightbox').classList.remove('open');
+  $('lbImg').src = '';
+}
+function lbNav(d){
+  if (!fancy || !fancy.images.length) return;
+  openLb(fancy.imgIdx + d);
+  fancyRender();
+}
+
+/* ================== التهيئة ================== */
+function init(){
+  restoreSettings();
+  loadFavs();
+  updateFavCount();
+  loadBasket();
+  updateBasketCount();
+  renderRecent();
+  loadVersions();
+  loadCats();
+  loadTrend();
+  loadDotd();
+
+  $('searchBtn').addEventListener('click', function(){ clearTimeout(liveTimer); doSearch(); });
+  $('q').addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); clearTimeout(liveTimer); doSearch(); }
+  });
+  $('q').addEventListener('input', onQLive);
+
+  ['source', 'loader', 'cat', 'sort', 'gver', 'dlf', 'per'].forEach(function(id){
+    $(id).addEventListener('change', function(){ clearTimeout(liveTimer); doSearch(); });
+  });
+
+  $('chipsArea').addEventListener('click', function(e){
+    var c = e.target.closest('.chip-btn');
+    if (!c) return;
+    if (c.getAttribute('data-trend')){ trendingSearch(); return; }
+    if (c.getAttribute('data-shuffle')){ shuffleDiscover(); return; }
+    if (c.getAttribute('data-gems')){ hiddenGems(); return; }
+    if (c.getAttribute('data-pack')){ loadPack(c.getAttribute('data-pack')); return; }
+    if (c.getAttribute('data-random')){ surprise(); return; }
+    var srt = c.getAttribute('data-sort');
+    if (srt){
+      $('sort').value = srt;
+      clearTimeout(liveTimer);
+      doSearch();
+      return;
+    }
+    if (c.getAttribute('data-clear')){
+      try { localStorage.removeItem(LS.recent); } catch (err) {}
+      renderRecent();
+      return;
+    }
+    var qv = c.getAttribute('data-q');
+    if (!qv) return;
+    $('q').value = qv;
+    clearTimeout(liveTimer);
+    doSearch();
+  });
+
+  ['cfKey', 'gemKey', 'gemModel', 'cfProxy'].forEach(function(id){
+    $(id).addEventListener('change', saveSettings);
+    $(id).addEventListener('input', updateKeyDots);
+  });
+
+  $('cfEye').addEventListener('click', function(){
+    var i = $('cfKey');
+    i.type = i.type === 'password' ? 'text' : 'password';
+  });
+  $('gemEye').addEventListener('click', function(){
+    var i = $('gemKey');
+    i.type = i.type === 'password' ? 'text' : 'password';
+  });
+
+  $('translateAllBtn').addEventListener('click', translateAll);
+
+  $('favToggle').addEventListener('click', function(){
+    favsOnly = !favsOnly;
+    this.classList.toggle('active', favsOnly);
+    if (favsOnly){
+      lastResults = results;
+      renderFavsView();
+    } else {
+      results = lastResults;
+      renderResults();
+      updateToolbar();
+      if (!results.length) $('empty').classList.remove('hidden');
+    }
+  });
+
+  $('loadMoreBtn').addEventListener('click', loadMore);
+
+  $('basketBtn').addEventListener('click', renderBasketModal);
+
+  $('trendStrip').addEventListener('click', function(e){
+    var t = e.target.closest('.tcard');
+    if (!t) return;
+    var m = trendResults[Number(t.getAttribute('data-tidx'))];
+    if (m) openMod(m);
+  });
+
+  $('dotdBox').addEventListener('click', function(e){
+    var b = e.target.closest('[data-dotd]');
+    if (!b || !dotdMod) return;
+    var a = b.getAttribute('data-dotd');
+    if (a === 'fancy') openFancy(dotdMod);
+    else if (a === 'deps') openMod(dotdMod);
+    else if (a === 'basket'){
+      toggleBasket(dotdMod);
+      $('dotdBox').innerHTML = dotdHTML(dotdMod);
+    }
+  });
+
+  $('themeBtn').addEventListener('click', toggleTheme);
+  applyThemeBtn();
+
+  $('cmpGo').addEventListener('click', compareModal);
+  $('cmpClear').addEventListener('click', function(){
+    compare = [];
+    updateCompareBar();
+    renderResults();
+    toast('⚖️ تم مسح المقارنة');
+  });
+
+  $('activeFilters').addEventListener('click', function(e){
+    var c = e.target.closest('[data-flt]');
+    if (!c) return;
+    var a = c.getAttribute('data-flt');
+    if (a === 'all'){
+      $('cat').value = 'all';
+      $('dlf').value = 'all';
+      $('loader').value = 'all';
+      $('gver').value = 'all';
+    } else {
+      $(a).value = 'all';
+    }
+    clearTimeout(liveTimer);
+    doSearch();
+  });
+
+  $('quickFilter').addEventListener('input', function(){
+    quickQ = this.value.trim();
+    renderResults();
+    updateToolbar();
+  });
+
+  $('cfKey').addEventListener('input', scheduleCfCheck);
+  $('cfKey').addEventListener('change', scheduleCfCheck);
+
+  $('exportBtn').addEventListener('click', function(){
+    var recent = [];
+    try { recent = JSON.parse(localStorage.getItem(LS.recent) || '[]'); } catch (e) {}
+    downloadText('minecraft-mods-backup.json', JSON.stringify({
+      app: 'minecraft-mods-store',
+      exportedAt: new Date().toISOString(),
+      favs: favorites,
+      basket: basket,
+      recent: recent,
+      gemModel: $('gemModel').value
+    }, null, 2));
+  });
+
+  $('importBtn').addEventListener('click', function(){ $('importFile').click(); });
+  $('importFile').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var d = JSON.parse(rd.result);
+        if (!d || typeof d !== 'object') throw new Error('bad');
+        if (d.favs && typeof d.favs === 'object'){
+          Object.keys(d.favs).forEach(function(k){ favorites[k] = d.favs[k]; });
+          saveFavs();
+          updateFavCount();
+        }
+        if (d.basket && typeof d.basket === 'object'){
+          Object.keys(d.basket).forEach(function(k){ basket[k] = d.basket[k]; });
+          saveBasket();
+          updateBasketCount();
+        }
+        if (Array.isArray(d.recent)){
+          try { localStorage.setItem(LS.recent, JSON.stringify(d.recent.slice(0, 8))); } catch (err) {}
+          renderRecent();
+        }
+        toast('⬆ تم الاستيراد — فحص المفضلة والسلة بنجاح', 'ok');
+      } catch (err) { toast('ملف الاستيراد غير صالح', 'err'); }
+    };
+    rd.readAsText(f);
+    e.target.value = '';
+  });
+
+  $('grid').addEventListener('click', function(e){
+    var act = e.target.closest('[data-act]');
+    if (!act) return;
+    var card = e.target.closest('.mod-card');
+    var idx = card ? Number(card.getAttribute('data-idx')) : -1;
+    var m = viewResults[idx];
+    if (!m) return;
+    var a = act.getAttribute('data-act');
+    if (a === 'fancy') openFancy(m);
+    else if (a === 'deps') openMod(m);
+    else if (a === 'tr') translateOneUI(m, act);
+    else if (a === 'fav') toggleFav(m, act);
+    else if (a === 'basket') toggleBasket(m, act);
+    else if (a === 'cmp') toggleCompare(m, act);
+  });
+
+  $('mBody').addEventListener('click', function(e){
+    var fm = e.target.closest('[data-mact]');
+    if (fm){
+      if (fm.getAttribute('data-mact') === 'fancy' && window.__curMod) openFancy(window.__curMod);
+      return;
+    }
+    var fb = e.target.closest('[data-fact]');
+    if (fb && fancy){
+      var fa = fb.getAttribute('data-fact');
+      if (fa === 'img'){
+        fancy.imgIdx = Number(fb.getAttribute('data-i')) || 0;
+        fancyRender();
+      } else if (fa === 'zoom'){
+        openLb(fancy.imgIdx);
+      } else if (fa === 'lang-ar'){
+        fancy.lang = 'ar';
+        fancyRender();
+        if (fancy.d && fancy.d.body && fancy.d.body.trim() && !fancy.d.ar && !fancy.trBusy) fancyEnsureTr();
+      } else if (fa === 'lang-en'){
+        fancy.lang = 'en';
+        fancyRender();
+      } else if (fa === 'retr'){
+        fancy.trError = '';
+        fancyEnsureTr();
+      } else if (fa === 'deps'){
+        openMod(fancy.m);
+      } else if (fa === 'fav'){
+        toggleFav(fancy.m);
+        fancyRender();
+      } else if (fa === 'basket'){
+        toggleBasket(fancy.m);
+        fancyRender();
+      }
+      return;
+    }
+    var s = e.target.closest('[data-search]');
+    if (s){
+      closeModal();
+      $('q').value = s.getAttribute('data-search');
+      clearTimeout(liveTimer);
+      doSearch();
+      return;
+    }
+    var sb = e.target.closest('[data-sur]');
+    if (sb){
+      var sm = window.__sur;
+      if (sm){
+        var sa = sb.getAttribute('data-sur');
+        if (sa === 'fancy'){ window.__sur = null; openFancy(sm); }
+        else if (sa === 'deps'){ window.__sur = null; openMod(sm); }
+        else if (sa === 'fav'){ toggleFav(sm); $('mBody').innerHTML = surpriseHTML(sm); }
+        else if (sa === 'basket'){ toggleBasket(sm); $('mBody').innerHTML = surpriseHTML(sm); }
+      }
+      return;
+    }
+    var cd = e.target.closest('[data-cmpdep]');
+    if (cd){
+      var cm = compare[Number(cd.getAttribute('data-cmpdep'))];
+      if (cm) openMod(cm);
+      return;
+    }
+    var rb = e.target.closest('[data-rmbk]');
+    if (rb){
+      delete basket[rb.getAttribute('data-rmbk')];
+      saveBasket();
+      updateBasketCount();
+      renderBasketModal();
+      return;
+    }
+    var ob = e.target.closest('[data-openbk]');
+    if (ob){
+      var bm = basket[ob.getAttribute('data-openbk')];
+      if (bm) openMod(bm);
+      return;
+    }
+    var ba = e.target.closest('[data-bkact]');
+    if (ba){
+      var act = ba.getAttribute('data-bkact');
+      if (act === 'copy'){
+        copyText(buildChecklist()).then(function(ok){
+          toast(ok ? '📋 نُسخت القائمة — الصقها في أي مكان' : 'تعذر النسخ — جرّب التنزيل بدلًا منه', ok ? 'ok' : 'warn');
+        });
+      } else if (act === 'txt'){
+        downloadText('my-minecraft-mods.txt', buildChecklist());
+      } else if (act === 'clear'){
+        basket = {};
+        saveBasket();
+        updateBasketCount();
+        renderBasketModal();
+        toast('🗑 تم تفريغ السلة');
+      }
+    }
+  });
+
+  $('mClose').addEventListener('click', closeModal);
+  $('modal').addEventListener('click', function(e){
+    if (e.target === $('modal')) closeModal();
+  });
+
+  $('lbClose').addEventListener('click', closeLb);
+  $('lbPrev').addEventListener('click', function(){ lbNav(-1); });
+  $('lbNext').addEventListener('click', function(){ lbNav(1); });
+  $('lbImg').addEventListener('click', closeLb);
+  $('lightbox').addEventListener('click', function(e){
+    if (e.target === $('lightbox')) closeLb();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){
+      if (lbOpen) closeLb();
+      else closeModal();
+    }
+    var tag = document.activeElement ? document.activeElement.tagName : '';
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(tag)){
+      e.preventDefault();
+      $('q').focus();
+      $('q').select();
+    }
+    if (lbOpen){
+      if (e.key === 'ArrowRight'){ e.preventDefault(); lbNav(-1); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); lbNav(1); }
+    }
+  });
+
+  window.addEventListener('scroll', function(){
+    $('fabTop').classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  $('fabTop').addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      if (entries && entries[0] && entries[0].isIntersecting) loadMore();
+    }, { rootMargin: '700px 0px' });
+    io.observe($('sentinel'));
+  }
+
+  doSearch(undefined, { initial: true });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
